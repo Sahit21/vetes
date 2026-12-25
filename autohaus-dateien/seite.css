@@ -9,7 +9,7 @@ body{margin:0}
 .klingelt{transform-origin:16% 70%;animation:klingeln 3.6s 1s 4 linear}
 @keyframes klingeln{0%,26%,100%{transform:rotate(0)}3%,9%,15%,21%{transform:rotate(-1.6deg)}6%,12%,18%,24%{transform:rotate(1.6deg)}}
 @media (prefers-reduced-motion:reduce){.klingelt{animation:none}}
-.sys{max-width:520px;margin:44px auto 0;display:flex;flex-direction:column}.sys-kabel{display:none}.sys-l{width:4px;height:34px;margin:0 auto;background:#dfb869}.k3,.k4{margin-top:14px}
+.sys{max-width:520px;margin:44px auto 0;display:flex;flex-direction:column}.sys-kabel{display:none}.sys-l{width:4px;height:34px;margin:0 auto;background:#c99a45}.k3,.k4{margin-top:14px}
 @container seite (min-width:1240px){.sys{position:relative;display:block;max-width:1192px;height:520px;margin-top:60px}.sys-kabel{display:block;position:absolute;left:0;top:0;width:1192px;height:520px}.sys-l{display:none}.sys-k,.sys-m{position:absolute;margin:0}.k1{left:0;top:160px;width:290px}.sys-m{left:406px;top:14px;width:380px;height:492px}.k2,.k3,.k4{left:890px;width:302px;height:160px}.k2{top:0}.k3{top:180px}.k4{top:360px}}
 summary::-webkit-details-marker{display:none}.plus{transition:transform .2s}details[open] .plus{transform:rotate(45deg)}
 .nur-schmal{display:none}
@@ -28,7 +28,7 @@ body:has(#quiz[open]){overflow:hidden}
 #quiz h2,#quiz h3{font-family:Erode,Georgia,serif;font-weight:500;margin:0;text-wrap:balance}
 #quiz h2:focus{outline:none}
 .q-kopf{position:sticky;top:0;z-index:1;background:#2a241e;color:#fcf9f2;padding:18px 20px 18px 26px;display:flex;align-items:center;gap:14px}
-.q-kopf>span{width:46px;height:46px;flex:none;border-radius:50%;background:#dfb869;display:flex;align-items:center;justify-content:center}
+.q-kopf>span{width:46px;height:46px;flex:none;border-radius:50%;background:#c99a45;display:flex;align-items:center;justify-content:center}
 .q-kopf div{flex:1;min-width:0;font-size:17px;line-height:22px;font-weight:600}
 .q-kopf small{display:block;font-size:14.5px;line-height:20px;font-weight:400;color:#d9ccb6}
 .q-kopf button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:none;color:#fcf9f2;display:flex;align-items:center;justify-content:center;cursor:pointer}
@@ -38,7 +38,7 @@ body:has(#quiz[open]){overflow:hidden}
 .q-frage h2{font-size:30px;line-height:37px}
 .q-optionen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .q-optionen button{font-size:17px;font-weight:500;line-height:22px;text-align:left;color:#1f1a15;background:#fbf7ef;border:1px solid #ded4c1;border-radius:10px;min-height:72px;padding:12px 16px;cursor:pointer}
-.q-optionen button:hover,.q-optionen .gewaehlt{background:#f3e2b9;border-color:#b98b2c}
+.q-optionen button:hover,.q-optionen .gewaehlt{background:#eedbb5;border-color:#b98b2c}
 .q-fuss{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:15px;color:#6b6153}
 .q-fuss button{font-size:15px;color:#1f1a15;background:none;border:0;text-decoration:underline;min-height:44px;padding:0 4px;cursor:pointer}
 .q-ergebnis{padding:28px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:32px 40px}
@@ -48,7 +48,7 @@ body:has(#quiz[open]){overflow:hidden}
 .q-diagramm{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));align-items:end;height:210px;border-bottom:1px solid #cfc4b0;padding-bottom:7px}
 .q-diagramm div{display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
 .q-diagramm i,.q-legende i{aspect-ratio:1;border-radius:50%;background:#3a2f25}
-.q-diagramm i.weg,.q-legende i.weg{background:#dba531}
+.q-diagramm i.weg,.q-legende i.weg{background:#c8891f}
 .q-achse{display:flex;justify-content:space-between;font-size:14px;color:#6b6153;margin-top:7px}
 .q-legende{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:16px;line-height:24px}
 .q-legende span{display:inline-flex;align-items:center;gap:8px}.q-legende i{width:13px}.q-legende b{font-weight:600}
@@ -60,7 +60,7 @@ body:has(#quiz[open]){overflow:hidden}
 .q-formular input{font:16px Switzer,Arial,sans-serif;height:46px;box-sizing:border-box;width:100%;padding:0 12px;border:1px solid #cfc4b0;border-radius:8px;background:#fdfbf7}
 .q-formular .q-falle{position:absolute;left:-9999px}
 .q-fehler{font-size:15px;line-height:22px;color:#a32219}.q-fehler:empty{display:none}
-.q-formular button,.q-danke a{font-size:17px;font-weight:600;color:#1a1610;background:#dfb869;border:0;border-radius:9px;min-height:56px;cursor:pointer}
+.q-formular button,.q-danke a{font-size:17px;font-weight:600;color:#fcf9f2;background:#2a241e;border:0;border-radius:9px;min-height:56px;cursor:pointer}
 .q-formular button:disabled{opacity:.6;cursor:wait}
 .q-hinweis{font-size:14px;line-height:20px;color:#6b6153}
 .q-danke{padding:44px 26px;display:flex;flex-direction:column;gap:14px}
@@ -70,8 +70,8 @@ body:has(#quiz[open]){overflow:hidden}
 .kopf-logo{margin-right:auto;min-height:44px;display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Erode,Georgia,serif;font-weight:500;font-size:21px;letter-spacing:.18em;color:#1f1a15}
 .kopf-logo img{height:38px;width:auto;display:block}
 .kopf-link{min-height:44px;display:flex;align-items:center;font-size:16px;font-weight:500;text-decoration:none}
-.kopf button{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#dfb869;color:#1a1610;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer}
-.kopf button:hover{background:#d3a850}
+.kopf button{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#2a241e;color:#fcf9f2;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer}
+.kopf button:hover,button[data-quiz][style*="#2a241e"]:hover,.q-formular button:hover{background:#443a30!important}.q-danke a:hover{color:#fcf9f2;background:#443a30}
 .kopf-platz{height:92px}
 @media (max-width:640px){.kopf{top:10px;width:calc(100% - 24px);height:60px;padding:0 7px 0 14px;gap:10px}.kopf-link{display:none}.kopf-logo{gap:8px;font-size:17px;letter-spacing:.14em}.kopf-logo img{height:32px}.kopf button{min-height:46px;padding:0 18px;font-size:15px}.kopf-platz{height:80px}}
 @media (max-width:359px){.kopf-logo span{display:none}}
