@@ -76,3 +76,13 @@ body:has(#quiz[open]){overflow:hidden}
 @media (max-width:640px){.kopf{top:10px;width:calc(100% - 24px);height:60px;padding:0 7px 0 14px;gap:10px}.kopf-link{display:none}.kopf-logo{gap:8px;font-size:17px;letter-spacing:.14em}.kopf-logo img{height:32px}.kopf button{min-height:46px;padding:0 18px;font-size:15px}.kopf-platz{height:80px}}
 @media (max-width:359px){.kopf-logo span{display:none}}
 @media (min-width:480px){button.nur-schmal>img{clip-path:inset(calc(100% - 330px) -60px -60px -60px)}}
+.logos{max-width:1192px;margin:0 auto;display:flex;align-items:center;gap:20px 48px}
+.logos p{flex:none;margin:0;font-size:16px;line-height:24px;color:#4a443c}
+.logos-fenster{flex:1;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+.logos-band{display:flex;width:max-content;animation:logos 32s linear infinite}
+.logos-satz{flex:none;display:flex;align-items:center;gap:72px;padding-right:72px}
+.logos-satz img{flex:none;max-width:none}
+.logos-fenster:hover .logos-band{animation-play-state:paused}
+@keyframes logos{to{transform:translateX(-25%)}}
+@media (max-width:760px){.logos{flex-direction:column;align-items:stretch}.logos-fenster{flex:none}.logos-satz{gap:48px;padding-right:48px}}
+@media (prefers-reduced-motion:reduce){.logos-band{animation:none;width:auto}.logos-satz{flex:1;flex-wrap:wrap;gap:22px 40px;padding:0}.logos-satz[aria-hidden]{display:none}.logos-fenster{-webkit-mask:none;mask:none}}
