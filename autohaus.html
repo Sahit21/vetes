@@ -249,7 +249,7 @@
 
     /* ── Nav ── */
     .topbar { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid transparent; color: #2a241e; transition: background 0.2s, border-color 0.2s; }
-    .topbar.scrolled { background: #fafaf5; border-color: rgba(42,36,30,0.10); }
+    .topbar.scrolled { background: #fff; border-color: rgba(42,36,30,0.10); }
     .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
     .logo { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.18em; text-decoration: none; }
     .logo span { color: #8a6a26; }
@@ -259,10 +259,11 @@
     /* ── Hero: analysis (left) + VSL (right) ── */
     #hero {
       --text: #1f1a15; --text-secondary: #4a443c; --text-muted: #6e6455; --accent: #8a6a26;
-      position: relative; overflow: hidden; margin-top: -73px; padding: 133px 0 76px; color: var(--text);
-      /* Same artwork as /leitfaden, fading into the white logo strip */
-      background: linear-gradient(to top, #fff 0, rgba(255,255,255,0) 140px), #fafaf5 url('/leitfaden/assets/img/hero-bg.jpg') no-repeat center top / max(1440px, 100%) auto;
+      position: relative; overflow: hidden; min-height: 900px; margin-top: -73px; padding: 133px 0 76px; color: var(--text);
+      background: #fff;
     }
+    /* Phone handset with coiled cord, transparent image behind the content */
+    #hero::before { content: ''; position: absolute; top: 0; left: 50%; width: 2000px; height: 975px; margin-left: -1000px; background: url('assets/hero-telefon.webp') no-repeat center / 100% 100%; pointer-events: none; -webkit-mask: linear-gradient(#000 835px, transparent 895px); mask: linear-gradient(#000 835px, transparent 895px); }
     .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-areas: "intro video" "form video"; column-gap: 60px; row-gap: 28px; align-items: start; }
     #hero .wrap, .topbar .wrap { max-width: 1280px; }
     .hero-intro { grid-area: intro; }
@@ -497,7 +498,8 @@
       .compare-row span:last-child { padding: 16px 20px 18px; margin-top: 4px; }
       .compare-row span:last-child::before { content: '✓  Mit VETES: '; }
       .topbar .btn { display: none; }
-      #hero { padding: 100px 0 52px; }
+      #hero { padding: 100px 0 236px; }
+      #hero::before { top: auto; bottom: 0; width: 430px; height: 230px; margin-left: -215px; background-image: url('assets/hero-telefon-mobil.webp'); -webkit-mask: linear-gradient(#000 175px, transparent 228px); mask: linear-gradient(#000 175px, transparent 228px); }
       .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "form" "video"; row-gap: 30px; }
       .hero-video { margin-top: 0; }
       .vsl-text { top: 27%; }
