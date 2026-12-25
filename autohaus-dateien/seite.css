@@ -66,3 +66,13 @@ body:has(#quiz[open]){overflow:hidden}
 .q-danke{padding:44px 26px;display:flex;flex-direction:column;gap:14px}
 .q-danke h2{font-size:32px;line-height:38px}.q-danke p{margin:0;font-size:17px;line-height:26px;color:#4a443c}
 .q-danke a{align-self:flex-start;margin-top:6px;padding:0 26px;display:flex;align-items:center;text-decoration:none}
+.kopf{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);width:min(1192px,calc(100% - 48px));height:68px;box-sizing:border-box;padding:0 10px 0 22px;display:flex;align-items:center;gap:26px;background:#fff;border:1px solid #e8e0d2;border-radius:999px;box-shadow:0 10px 30px -14px rgba(60,42,16,.28);font-family:Switzer,Arial,sans-serif}
+.kopf-logo{margin-right:auto;min-height:44px;display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Erode,Georgia,serif;font-weight:500;font-size:21px;letter-spacing:.18em;color:#1f1a15}
+.kopf-logo img{height:38px;width:auto;display:block}
+.kopf-link{min-height:44px;display:flex;align-items:center;font-size:16px;font-weight:500;text-decoration:none}
+.kopf button{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#dfb869;color:#1a1610;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer}
+.kopf button:hover{background:#d3a850}
+.kopf-platz{height:92px}
+@media (max-width:640px){.kopf{top:10px;width:calc(100% - 24px);height:60px;padding:0 7px 0 14px;gap:10px}.kopf-link{display:none}.kopf-logo{gap:8px;font-size:17px;letter-spacing:.14em}.kopf-logo img{height:32px}.kopf button{min-height:46px;padding:0 18px;font-size:15px}.kopf-platz{height:80px}}
+@media (max-width:359px){.kopf-logo span{display:none}}
+@media (min-width:480px){button.nur-schmal>img{clip-path:inset(calc(100% - 330px) -60px -60px -60px)}}
