@@ -94,3 +94,8 @@ body:has(#quiz[open]){overflow:hidden}
 .schnur-schmal{display:none;width:800px;height:300px;margin-left:-400px;top:-75px}
 @container seite (max-width:1200px){.schnur-breit{clip-path:inset(0 0 200px 0)}}
 @container seite (max-width:1000px){.schnur{height:188px}.schnur-breit{display:none}.schnur-schmal{display:block}}
+.verlust-kachel{position:relative;z-index:1;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:72px 48px 76px;border-radius:32px;background:#2a241e;color:#fcf9f2;box-shadow:0 40px 70px -34px rgba(42,36,30,.6)}
+.verlust-kachel .h-da{fill:#8d8171}.verlust-kachel .h-weg{fill:#e5564a}
+.verlust-kachel .frage-auch{color:#dcae5c}
+@container seite (max-width:1000px){.verlust-kachel{padding:44px 22px 48px;border-radius:24px}}
+@container seite (max-width:480px){.verlust-kachel{padding:40px 16px 44px}.verlust-kachel h2{font-size:28px!important;line-height:1.15!important}.verlust-kachel .frage-auch{font-size:42px;margin-top:20px}}
