@@ -86,3 +86,11 @@ body:has(#quiz[open]){overflow:hidden}
 @keyframes logos{to{transform:translateX(-25%)}}
 @media (max-width:760px){.logos{flex-direction:column;align-items:stretch}.logos-fenster{flex:none}.logos-satz{gap:48px;padding-right:48px}}
 @media (prefers-reduced-motion:reduce){.logos-band{animation:none;width:auto}.logos-satz{flex:1;flex-wrap:wrap;gap:22px 40px;padding:0}.logos-satz[aria-hidden]{display:none}.logos-fenster{-webkit-mask:none;mask:none}}
+.verlust{position:relative}
+.frage-auch{margin:26px 0 0;font-family:Erode,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(44px,5.4cqw,76px);line-height:1.05;letter-spacing:-.02em;color:#a06f12}
+.schnur{position:relative;height:262px;pointer-events:none}
+.schnur img{position:absolute;left:50%;max-width:none}
+.schnur-breit{width:2400px;height:1000px;margin-left:-1200px;top:-395px}
+.schnur-schmal{display:none;width:800px;height:300px;margin-left:-400px;top:-75px}
+@container seite (max-width:1200px){.schnur-breit{clip-path:inset(0 0 200px 0)}}
+@container seite (max-width:1000px){.schnur{height:188px}.schnur-breit{display:none}.schnur-schmal{display:block}}
