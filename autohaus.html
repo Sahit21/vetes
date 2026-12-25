@@ -248,30 +248,61 @@
     .ph-box { border: 1px dashed var(--border-strong); border-radius: 12px; }
 
     /* ── Nav ── */
-    .topbar { position: sticky; top: 0; z-index: 50; background: rgba(42,36,30,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+    .topbar { position: sticky; top: 0; z-index: 50; background: #fbf7ee; border-bottom: 1px solid rgba(42,36,30,0.10); color: #2a241e; }
     .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
     .logo { font-family: var(--font-display); font-size: 20px; letter-spacing: 0.18em; text-decoration: none; }
-    .logo span { color: var(--accent); }
-    .topbar .btn { padding: 11px 20px; font-size: 15px; }
+    .logo span { color: #8a6a26; }
+    .topbar .btn { padding: 11px 20px; font-size: 15px; background: #2a241e; color: #fcf9f2; }
+    .topbar .btn:hover { background: #443a30; }
 
-    /* ── Hero + VSL ── */
-    #hero { padding: 88px 0 100px; background: radial-gradient(ellipse 70% 50% at 50% 30%, rgba(214,178,106,0.12) 0%, transparent 70%), var(--bg); }
-    #hero h1 { font-size: clamp(38px, 5vw, 60px); max-width: 900px; margin: 0 auto 22px; }
-    #hero h1 .eyebrow { font-family: var(--font-sans); line-height: 1.7; letter-spacing: 0; }
-    #hero .lead { margin-bottom: 44px; }
-    .vsl {
-      position: relative; max-width: 920px; margin: 0 auto 40px; aspect-ratio: 16 / 9;
-      background: linear-gradient(160deg, #3b352f, #2f2924); border-radius: 16px; overflow: hidden;
-      border: 1px solid var(--border-strong);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    /* ── Hero: analysis (left) + VSL (right) ── */
+    #hero {
+      --text: #1f1a15; --text-secondary: #4a443c; --text-muted: #6e6455; --accent: #8a6a26;
+      position: relative; overflow: hidden; padding: 60px 0 68px; background: #fbf7ee; color: var(--text);
     }
-    .vsl iframe, .vsl video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .vsl-play { width: 84px; height: 84px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
-    .vsl-play svg { width: 30px; height: 30px; margin-left: 5px; fill: var(--on-accent); }
-    .vsl-caption { font-size: 15px; color: var(--text-secondary); }
-    .hero-proof { margin-top: 36px; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 32px; font-size: 15px; color: var(--text-secondary); }
-    .hero-proof span { display: inline-flex; align-items: center; gap: 8px; }
-    .hero-proof .star { color: #00b67a; letter-spacing: 2px; }
+    /* Champagne field behind the video, runs to the screen edge */
+    #hero::before { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 31%; background: #ecd6a2; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-areas: "intro video" "form video"; column-gap: 60px; row-gap: 28px; align-items: start; }
+    #hero .wrap, .topbar .wrap { max-width: 1280px; }
+    .hero-intro { grid-area: intro; }
+    .hero-form { grid-area: form; }
+    .hero-video { grid-area: video; margin-top: 38px; }
+    #hero h1 { font-size: clamp(36px, 3.9vw, 52px); margin-bottom: 18px; text-wrap: balance; }
+    #hero h1 .eyebrow { font-family: var(--font-sans); font-size: 15px; line-height: 1.7; letter-spacing: 0; margin-bottom: 12px; }
+    #hero h1 .eyebrow::before { display: none; }
+    #hero .lead { font-size: 18px; line-height: 1.6; }
+
+    .quiz { background: #fff; border: 1px solid rgba(42,36,30,0.12); border-radius: 16px; padding: 24px 26px 22px; box-shadow: 0 14px 36px rgba(42,36,30,0.08); }
+    .quiz-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15px; color: var(--text-muted); }
+    .quiz-top strong { color: var(--accent); font-weight: 600; }
+    .quiz-bar { height: 4px; border-radius: 2px; background: #efe6d2; margin: 12px 0 18px; overflow: hidden; }
+    .quiz-bar i { display: block; height: 100%; width: 20%; background: var(--gold); transition: width 0.25s; }
+    .quiz-body { min-height: 176px; }
+    .quiz-q { font-family: var(--font-display); font-weight: 500; font-size: 23px; line-height: 1.25; margin-bottom: 16px; outline: none; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .quiz-options button, .quiz input { font: inherit; font-size: 16px; color: var(--text); background: #fbf7ee; border: 1px solid rgba(42,36,30,0.18); border-radius: 10px; min-height: 52px; padding: 10px 16px; }
+    .quiz-options button { text-align: left; line-height: 1.3; font-weight: 500; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+    .quiz-options button:hover, .quiz-options button[aria-pressed="true"] { background: #f6e7c1; border-color: #8a6a26; }
+    .quiz-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .quiz-fields input { width: 100%; }
+    .quiz-fields input::placeholder { color: #756b5c; }
+    .quiz-fields .btn { grid-column: 1 / -1; justify-content: center; border: 0; cursor: pointer; padding: 14px 24px; }
+    .quiz-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: 14px; color: var(--text-muted); min-height: 24px; }
+    .quiz-back { font: inherit; color: var(--text); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; }
+    .quiz-error { color: #a03a22; font-size: 15px; margin-top: 10px; }
+    .quiz :focus-visible, #hero a:focus-visible, .vsl:focus-visible { outline: 3px solid #8a6a26; outline-offset: 2px; }
+    .quiz-q:focus-visible { outline: none; }
+    .quiz [hidden] { display: none; }
+
+    .vsl { position: relative; display: block; width: 100%; padding: 0; aspect-ratio: 16 / 10; border: 0; border-radius: 18px; overflow: hidden; background: #e9e4da; color: #1f1a15; font: inherit; text-align: left; box-shadow: 0 24px 60px rgba(42,36,30,0.20); }
+    .vsl img, .vsl iframe, .vsl video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; object-position: right center; }
+    .vsl-text { position: absolute; left: 6%; top: 34%; width: 50%; font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.5vw, 34px); line-height: 1.15; }
+    .vsl-play { position: absolute; left: 6%; bottom: 9%; display: flex; align-items: center; gap: 14px; font-size: 16px; font-weight: 600; }
+    .vsl-play i { width: 68px; height: 68px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; }
+    .vsl-play svg { width: 24px; height: 24px; margin-left: 4px; fill: var(--on-accent); }
+    .hero-proof { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 15px; color: #3a332b; }
+    .hero-proof .star { color: #00794f; letter-spacing: 2px; }
+    .hero-proof a { font-weight: 600; text-underline-offset: 3px; }
 
     /* ── Logos (light) ── */
     #logos { background: var(--light-bg); color: var(--light-text); padding: 56px 0; border-bottom: 1px solid rgba(26,22,16,0.08); }
@@ -465,7 +496,14 @@
       .compare-row span:last-child { padding: 16px 20px 18px; margin-top: 4px; }
       .compare-row span:last-child::before { content: '✓  Mit VETES: '; }
       .topbar .btn { display: none; }
-      #hero { padding: 56px 0 72px; }
+      #hero { padding: 36px 0 52px; }
+      #hero::before { width: 100%; top: auto; height: 46%; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "form" "video"; row-gap: 30px; }
+      .hero-video { margin-top: 0; }
+      .vsl-text { top: 27%; }
+      .quiz { padding: 20px 18px; }
+      .quiz-options button { padding: 10px 12px; font-size: 15px; }
+      .vsl-play i { width: 54px; height: 54px; }
       .logo-row img { height: 44px; margin-right: 56px; }
       .ba { grid-template-columns: 1fr; }
       .ba div + div { border-left: 0; border-top: 1px solid var(--border); }
@@ -495,27 +533,43 @@
 
 <main>
 
-<!-- HERO + VIDEO -->
-<section id="hero" class="center">
-  <div class="wrap">
-    <h1><span class="eyebrow">KI-Telefonassistent für Autohäuser</span> Kein verpasster Anruf mehr, <em>auch wenn die Werkstatt voll ist.</em></h1>
-    <p class="lead">Ein KI-Telefonassistent nimmt Anrufe für Service und Verkauf an, vereinbart Werkstatttermine und gibt jede Anfrage sauber an Ihr Team weiter. Rund um die Uhr, in natürlicher Sprache.</p>
-
-    <!-- VSL: insert when the video exists:
-    <div class="vsl"><iframe src="..." title="So klingt Ihr Autohaus am Telefon" allowfullscreen></iframe></div>
-    -->
-
-    <a href="#termin" class="btn">
-      Kostenloses Erstgespräch vereinbaren
-      <svg viewBox="0 0 16 16" fill="none"><path d="M1 8h13M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <p class="btn-note">30 Minuten · unverbindlich · persönlich mit Sahit Luma</p>
-
-    <div class="hero-proof">
-      <span><span class="star">★★★★★</span> 5,0 auf Trustpilot</span>
-      <span>Bereits im Einsatz bei Autohäusern</span>
-      <span>Fester Ansprechpartner statt Ticketsystem</span>
+<!-- HERO: ANALYSIS + VIDEO -->
+<section id="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-intro">
+      <h1><span class="eyebrow">KI-Telefonassistent für Autohäuser</span> Kein verpasster Anruf mehr, <em>auch wenn die Werkstatt voll ist.</em></h1>
+      <p class="lead">Der Telefonassistent nimmt Anrufe für Service und Verkauf an, vereinbart Werkstatttermine und gibt jede Anfrage an Ihr Team weiter. Rund um die Uhr.</p>
     </div>
+
+    <div class="hero-video">
+      <!-- VSL: replace this block with <div class="vsl"><iframe src="..." title="So klingt Ihr Autohaus am Telefon" allowfullscreen></iframe></div> -->
+      <div class="vsl">
+        <img src="assets/vsl-poster.webp" alt="Sahit Luma vor dem VETES-Schriftzug im Büro" width="1280" height="800" fetchpriority="high" />
+        <span class="vsl-text">So klingt Ihr Autohaus am Telefon</span>
+        <span class="vsl-play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i>Video folgt</span>
+      </div>
+      <div class="hero-proof">
+        <span><span class="star" aria-hidden="true">★★★★★</span> 5,0 auf Trustpilot</span>
+        <span>Lieber direkt sprechen? <a href="#termin">Erstgespräch vereinbaren</a></span>
+      </div>
+    </div>
+
+    <form class="quiz hero-form" id="analyse" novalidate>
+      <div class="quiz-top"><strong>Kostenlose Anruf-Analyse</strong><span id="quizCount">Frage 1 von 5</span></div>
+      <div class="quiz-bar" aria-hidden="true"><i id="quizBar"></i></div>
+      <div class="quiz-body" id="quizBody">
+        <p class="quiz-q" id="quizQ" tabindex="-1">Wie viele Anrufe bekommt Ihr Autohaus am Tag?</p>
+        <div class="quiz-options" id="quizOptions" role="group" aria-labelledby="quizQ"></div>
+        <div class="quiz-fields" id="quizFields" hidden>
+          <input name="name" autocomplete="name" placeholder="Vor-/Nachname" aria-label="Vor- und Nachname" />
+          <input name="autohaus" autocomplete="organization" placeholder="Autohaus" aria-label="Name des Autohauses" />
+          <input name="email" type="email" autocomplete="email" placeholder="beispiel@mail.de" aria-label="E-Mail-Adresse" style="grid-column: 1 / -1" />
+          <button type="submit" class="btn">Analyse anfordern</button>
+        </div>
+        <p class="quiz-error" id="quizError" role="alert" hidden></p>
+      </div>
+      <div class="quiz-foot"><span id="quizNote">Dauert eine Minute. Auswertung per E-Mail.</span><button type="button" class="quiz-back" id="quizBack" hidden>Zurück</button></div>
+    </form>
   </div>
 </section>
 
@@ -859,13 +913,78 @@
 <script>
   (function () {
     var cta = document.getElementById('mobileCta');
-    var heroBtn = document.querySelector('#hero .btn');
+    var heroBtn = document.getElementById('analyse');
     var termin = document.getElementById('termin');
     if (!cta || !heroBtn || !termin || !('IntersectionObserver' in window)) return;
     var pastHero = false, atTermin = false;
     var update = function () { cta.classList.toggle('show', pastHero && !atTermin); };
     new IntersectionObserver(function (e) { pastHero = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; update(); }).observe(heroBtn);
     new IntersectionObserver(function (e) { atTermin = e[0].isIntersecting; update(); }).observe(termin);
+  })();
+</script>
+
+<script>
+  (function () {
+    // Address of the n8n workflow that mails the analysis. Empty = not connected yet.
+    var WEBHOOK_URL = '';
+    var steps = [
+      { key: 'anrufe_pro_tag', q: 'Wie viele Anrufe bekommt Ihr Autohaus am Tag?', o: ['Bis 20', '20 bis 50', '50 bis 100', 'Über 100'] },
+      { key: 'verpasst', q: 'Wie viele davon nimmt niemand an?', o: ['Fast keinen', 'Etwa jeden zehnten', 'Jeden fünften oder mehr', 'Weiß ich nicht'] },
+      { key: 'stresszeit', q: 'Wann klingelt es am meisten?', o: ['Morgens', 'Zum Räderwechsel', 'Nach Feierabend', 'Den ganzen Tag'] },
+      { key: 'nach_verpasst', q: 'Was passiert mit einem verpassten Anruf?', o: ['Wir rufen zurück', 'Mailbox', 'Er bleibt oft liegen', 'Ganz verschieden'] },
+      { q: 'Wohin dürfen wir Ihre Auswertung schicken?' }
+    ];
+    var $ = function (id) { return document.getElementById(id); };
+    var form = $('analyse'), at = 0, answers = {};
+
+    function error(msg, field) {
+      $('quizError').textContent = msg; $('quizError').hidden = !msg;
+      if (field) field.focus();
+    }
+    function show(focus) {
+      var s = steps[at];
+      error('');
+      $('quizQ').textContent = s.q;
+      $('quizCount').textContent = s.o ? 'Frage ' + (at + 1) + ' von 5' : 'Letzter Schritt';
+      $('quizBar').style.width = (at + 1) * 20 + '%';
+      $('quizBack').hidden = at === 0;
+      $('quizOptions').hidden = !s.o; $('quizFields').hidden = !!s.o;
+      $('quizOptions').textContent = '';
+      (s.o || []).forEach(function (label) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = label;
+        b.setAttribute('aria-pressed', String(answers[s.key] === label));
+        b.onclick = function () { answers[s.key] = label; at++; show(true); };
+        $('quizOptions').appendChild(b);
+      });
+      if (s.o) $('quizNote').textContent = 'Dauert eine Minute. Auswertung per E-Mail.';
+      else $('quizNote').innerHTML = '<a href="datenschutz.html">Datenschutz</a>';
+      if (focus) $('quizQ').focus({ preventScroll: true });
+    }
+    $('quizBack').onclick = function () { at--; show(true); };
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (at < 4) return;
+      var f = form.elements;
+      if (!f.name.value.trim()) return error('Bitte tragen Sie Ihren Namen ein.', f.name);
+      if (!f.autohaus.value.trim()) return error('Bitte tragen Sie Ihr Autohaus ein.', f.autohaus);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim())) return error('Bitte prüfen Sie Ihre E-Mail-Adresse.', f.email);
+      if (!WEBHOOK_URL) return error('Entwurf: Der Versand ist noch nicht verbunden. Es wurde nichts gesendet.');
+      var data = new URLSearchParams(answers);
+      ['name', 'autohaus', 'email'].forEach(function (k) { data.append(k, f[k].value.trim()); });
+      var btn = form.querySelector('[type=submit]'); btn.disabled = true;
+      fetch(WEBHOOK_URL, { method: 'POST', body: data }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        $('quizQ').textContent = 'Danke! Ihre Auswertung kommt per E-Mail.';
+        $('quizFields').hidden = $('quizBack').hidden = true;
+        error(''); $('quizQ').focus({ preventScroll: true });
+      }).catch(function () {
+        btn.disabled = false;
+        error('Das hat nicht geklappt. Bitte noch einmal versuchen oder an info@vetes-ai.de schreiben.');
+      });
+    });
+    show(false);
   })();
 </script>
 
