@@ -2,6 +2,8 @@
 const CONFIG = {
   // Webhook, der das Formular annimmt (POST, JSON). Leer = Formular zeigt statt "Danke" einen Hinweis mit Telefonnummer.
   formularUrl: '',
+  // Webhook für die Newsletter-Anmeldung (POST, JSON). Leer = Hinweis mit E-Mail-Adresse. Der Workflow muss die Bestätigungsmail verschicken.
+  newsletterUrl: '',
   // Verkaufsvideo: .mp4-Pfad oder Einbett-Link (YouTube-nocookie, Vimeo). Leer = nur Standbild ohne Abspielknopf.
   videoUrl: '',
   terminUrl: 'https://www.vetes-ai.de/erstgespraech',
@@ -133,3 +135,27 @@ if (CONFIG.videoUrl) {
     video.parentElement.replaceChildren(v); melden('VideoGestartet');
   });
 }
+
+const news = document.getElementById('news-form');
+news.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const f = new FormData(news), m = news.querySelector('.news-meldung'), knopf = news.querySelector('[type=submit]');
+  const feld = (k) => String(f.get(k) || '').trim();
+  const zeige = (text, ok) => { m.textContent = text; m.classList.toggle('ok', !!ok); };
+  const fehler = 'Das hat gerade nicht geklappt. Schreiben Sie uns kurz an info@vetes-ai.de.';
+  zeige('');
+  if (!/^\S+@\S+\.\S+$/.test(feld('email'))) { zeige('Bitte geben Sie eine gültige E-Mail-Adresse ein.'); news.elements.email.focus(); return; }
+  const fertig = () => { news.reset(); zeige('Fast geschafft: Bitte bestätigen Sie den Link in der Mail, die wir Ihnen gerade schicken.', true); };
+  if (feld('webseite')) { fertig(); return; }   // Spam-Falle
+  if (!CONFIG.newsletterUrl) { zeige(fehler); return; }
+  knopf.disabled = true;
+  try {
+    const r = await fetch(CONFIG.newsletterUrl, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000),
+      body: JSON.stringify({ vorname: feld('vorname'), email: feld('email'), quelle: 'autohaus-newsletter', seite: location.pathname, zeitpunkt: new Date().toISOString() })
+    });
+    if (!r.ok) throw new Error(r.status);
+    melden('NewsletterAngefragt'); fertig();
+  } catch { zeige(fehler); }
+  knopf.disabled = false;
+});
