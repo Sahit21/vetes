@@ -259,31 +259,49 @@
     /* ── Hero: analysis (left) + VSL (right) ── */
     #hero {
       --text: #1f1a15; --text-secondary: #4a443c; --text-muted: #6e6455; --accent: #8a6a26;
-      position: relative; overflow: hidden; min-height: 900px; margin-top: -73px; padding: 133px 0 76px; color: var(--text);
+      position: relative; overflow: hidden; margin-top: -73px; padding: 122px 0 56px; color: var(--text);
       background: #fff;
     }
-    /* Phone handset with coiled cord, transparent image behind the content */
-    #hero::before { content: ''; position: absolute; top: 0; left: 50%; width: 2000px; height: 975px; margin-left: -1000px; background: url('assets/hero-telefon.webp') no-repeat center / 100% 100%; pointer-events: none; -webkit-mask: linear-gradient(#000 835px, transparent 895px); mask: linear-gradient(#000 835px, transparent 895px); }
-    .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-areas: "intro video" "form video"; column-gap: 60px; row-gap: 28px; align-items: start; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-areas: "intro ." "form video" "proof proof"; column-gap: 32px; row-gap: 34px; }
     #hero .wrap, .topbar .wrap { max-width: 1280px; }
-    .hero-intro { grid-area: intro; }
+    .hero-intro { grid-area: intro; margin-right: -120px; }
     .hero-form { grid-area: form; }
-    .hero-video { grid-area: video; margin-top: 38px; }
-    #hero h1 { font-size: clamp(36px, 3.9vw, 52px); margin-bottom: 18px; text-wrap: balance; }
+    .hero-video { grid-area: video; }
+    #hero h1 { font-size: clamp(36px, 3.5vw, 49px); margin-bottom: 18px; text-wrap: balance; }
+    #hero h1 em { display: block; }
     #hero h1 .eyebrow { font-family: var(--font-sans); font-size: 15px; line-height: 1.7; letter-spacing: 0; margin-bottom: 12px; }
     #hero h1 .eyebrow::before { display: none; }
-    #hero .lead { font-size: 18px; line-height: 1.6; }
+    #hero .lead { font-size: 18px; line-height: 1.6; max-width: 540px; }
+
+    /* Ringing phone: cord and handset are separate layers, the handset pivots where the cord plugs in */
+    .phone { position: absolute; top: 0; left: 50%; width: 1000px; height: 420px; pointer-events: none; }
+    .phone-cord, .phone-set { -webkit-mask: linear-gradient(#000 72%, transparent 96%); mask: linear-gradient(#000 72%, transparent 96%); }
+    .phone-cord, .phone-set { position: absolute; inset: 0; background: url('assets/telefon-kabel.webp') no-repeat 0 0 / 100% 100%; }
+    .phone-set { background-image: url('assets/telefon-hoerer.webp'); transform-origin: 487px 149px; }
+    .phone.ringing .phone-set { animation: phoneRing 0.11s linear infinite; }
+    .phone.ringing .phone-cord { animation: cordRing 0.11s linear infinite; }
+    .phone.answered .phone-set { transform: rotate(5deg); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1); }
+    @keyframes phoneRing { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(1.5deg) translateY(-1px); } 75% { transform: rotate(-1.5deg) translateY(1px); } }
+    @keyframes cordRing { 0%, 100% { transform: none; } 50% { transform: translate(0.8px, 0.6px); } }
+    .phone-action { position: absolute; z-index: 2; left: 330px; top: 296px; transform: translateX(-50%); pointer-events: auto; }
+    .phone-action .btn { border: 0; cursor: pointer; white-space: nowrap; padding: 13px 24px; border-radius: 999px; box-shadow: 0 8px 22px rgba(42,36,30,0.20); animation: phonePop 0.3s cubic-bezier(0.2, 1.2, 0.4, 1); }
+    .phone-action p { width: 330px; background: #2a241e; color: #fcf9f2; border-radius: 16px; padding: 12px 18px; font-size: 16px; line-height: 1.45; animation: phonePop 0.3s ease-out; }
+    .phone-action p small { display: block; font-size: 13px; color: #cfc1a8; }
+    .phone-action p:focus { outline: none; }
+    .phone [hidden] { display: none; }
+    @keyframes phonePop { from { opacity: 0; transform: translateY(8px) scale(0.94); } }
+    @media (prefers-reduced-motion: reduce) { .phone *, .phone.ringing .phone-set, .phone.ringing .phone-cord { animation: none; transition: none; } }
 
     .quiz { background: #fff; border: 1px solid rgba(42,36,30,0.12); border-radius: 16px; padding: 24px 26px 22px; box-shadow: 0 14px 36px rgba(42,36,30,0.08); }
     .quiz-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15px; color: var(--text-muted); }
     .quiz-top strong { color: var(--accent); font-weight: 600; }
     .quiz-bar { height: 4px; border-radius: 2px; background: #efe6d2; margin: 12px 0 18px; overflow: hidden; }
     .quiz-bar i { display: block; height: 100%; width: 20%; background: var(--gold); transition: width 0.25s; }
-    .quiz-body { min-height: 176px; }
+    .quiz-body { min-height: 224px; }
     .quiz-q { font-family: var(--font-display); font-weight: 500; font-size: 23px; line-height: 1.25; margin-bottom: 16px; outline: none; }
     .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .quiz-options button, .quiz input { font: inherit; font-size: 16px; color: var(--text); background: #fbf7ee; border: 1px solid rgba(42,36,30,0.18); border-radius: 10px; min-height: 52px; padding: 10px 16px; }
-    .quiz-options button { text-align: left; line-height: 1.3; font-weight: 500; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+    .quiz-options button { min-height: 76px; text-align: left; line-height: 1.3; font-weight: 500; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
     .quiz-options button:hover, .quiz-options button[aria-pressed="true"] { background: #f6e7c1; border-color: #8a6a26; }
     .quiz-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .quiz-fields input { width: 100%; }
@@ -296,13 +314,13 @@
     .quiz-q:focus-visible { outline: none; }
     .quiz [hidden] { display: none; }
 
-    .vsl { position: relative; display: block; width: 100%; padding: 0; aspect-ratio: 16 / 10; border: 0; border-radius: 18px; overflow: hidden; background: #e9e4da; color: #1f1a15; font: inherit; text-align: left; box-shadow: 0 24px 60px rgba(42,36,30,0.20); }
+    .vsl { position: relative; display: block; width: 100%; height: 100%; min-height: 300px; border: 0; border-radius: 18px; overflow: hidden; background: #e9e4da; color: #1f1a15; font: inherit; text-align: left; box-shadow: 0 24px 60px rgba(42,36,30,0.20); }
     .vsl img, .vsl iframe, .vsl video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; object-position: right center; }
     .vsl-text { position: absolute; left: 6%; top: 34%; width: 50%; font-family: var(--font-display); font-weight: 500; font-size: clamp(22px, 2.5vw, 34px); line-height: 1.15; }
     .vsl-play { position: absolute; left: 6%; bottom: 9%; display: flex; align-items: center; gap: 14px; font-size: 16px; font-weight: 600; }
     .vsl-play i { width: 68px; height: 68px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; }
     .vsl-play svg { width: 24px; height: 24px; margin-left: 4px; fill: var(--on-accent); }
-    .hero-proof { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 15px; color: #3a332b; }
+    .hero-proof { grid-area: proof; margin-top: -12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 15px; color: #3a332b; }
     .hero-proof .star { color: #00794f; letter-spacing: 2px; }
     .hero-proof a { font-weight: 600; text-underline-offset: 3px; }
 
@@ -498,10 +516,15 @@
       .compare-row span:last-child { padding: 16px 20px 18px; margin-top: 4px; }
       .compare-row span:last-child::before { content: '✓  Mit VETES: '; }
       .topbar .btn { display: none; }
-      #hero { padding: 100px 0 236px; }
-      #hero::before { top: auto; bottom: 0; width: 430px; height: 230px; margin-left: -215px; background-image: url('assets/hero-telefon-mobil.webp'); -webkit-mask: linear-gradient(#000 175px, transparent 228px); mask: linear-gradient(#000 175px, transparent 228px); }
-      .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "form" "video"; row-gap: 30px; }
-      .hero-video { margin-top: 0; }
+      #hero { padding: 100px 0 52px; }
+      .phone { position: relative; left: 50%; width: 430px; height: 262px; margin: 6px 0 14px -215px; }
+      .phone-cord { background-image: url('assets/telefon-kabel-mobil.webp'); }
+      .phone-set { background-image: url('assets/telefon-hoerer-mobil.webp'); transform-origin: 309px 71px; }
+      .phone-action { left: 215px; top: 196px; }
+      .hero-intro { margin-right: 0; }
+      #hero h1 em { display: inline; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "phone" "form" "video" "proof"; row-gap: 26px; }
+      .vsl { height: auto; min-height: 0; aspect-ratio: 16 / 10; }
       .vsl-text { top: 27%; }
       .quiz { padding: 20px 18px; }
       .quiz-options button { padding: 10px 12px; font-size: 15px; }
@@ -537,6 +560,14 @@
 
 <!-- HERO: ANALYSIS + VIDEO -->
 <section id="hero">
+  <div class="phone" id="phone">
+    <div class="phone-cord" aria-hidden="true"></div>
+    <div class="phone-set" aria-hidden="true"></div>
+    <div class="phone-action">
+      <button type="button" class="btn" id="phoneBtn" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg>Jetzt abnehmen?</button>
+      <p id="phoneSays" tabindex="-1" hidden><small>Beispielansage</small>„Autohaus Muster, guten Tag! Was kann ich für Sie tun?“</p>
+    </div>
+  </div>
   <div class="wrap hero-grid">
     <div class="hero-intro">
       <h1><span class="eyebrow">KI-Telefonassistent für Autohäuser</span> Kein verpasster Anruf mehr, <em>auch wenn die Werkstatt voll ist.</em></h1>
@@ -549,10 +580,6 @@
         <img src="assets/vsl-poster.webp" alt="Sahit Luma vor dem VETES-Schriftzug im Büro" width="1280" height="800" fetchpriority="high" />
         <span class="vsl-text">So klingt Ihr Autohaus am Telefon</span>
         <span class="vsl-play"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i>Video folgt</span>
-      </div>
-      <div class="hero-proof">
-        <span><span class="star" aria-hidden="true">★★★★★</span> 5,0 auf Trustpilot</span>
-        <span>Lieber direkt sprechen? <a href="#termin">Erstgespräch vereinbaren</a></span>
       </div>
     </div>
 
@@ -572,6 +599,11 @@
       </div>
       <div class="quiz-foot"><span id="quizNote">Dauert eine Minute. Auswertung per E-Mail.</span><button type="button" class="quiz-back" id="quizBack" hidden>Zurück</button></div>
     </form>
+
+    <div class="hero-proof">
+      <span><span class="star" aria-hidden="true">★★★★★</span> 5,0 auf Trustpilot</span>
+      <span>Lieber direkt sprechen? <a href="#termin">Erstgespräch vereinbaren</a></span>
+    </div>
   </div>
 </section>
 
@@ -987,6 +1019,23 @@
       });
     });
     show(false);
+
+    var small = matchMedia('(max-width: 900px)'), hero = $('hero'), grid = hero.querySelector('.hero-grid');
+    var place = function () { if (small.matches) grid.insertBefore($('phone'), form); else hero.insertBefore($('phone'), hero.firstChild); };
+    small.addEventListener('change', place); place();
+
+    // Phone rings three times, then offers to pick up
+    var phone = $('phone'), offer = function () { phone.classList.remove('ringing'); $('phoneBtn').hidden = false; };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) offer();
+    else [0, 1, 2].forEach(function (i) {
+      setTimeout(function () { phone.classList.add('ringing'); }, 900 + i * 1900);
+      setTimeout(function () { if (i === 2) offer(); else phone.classList.remove('ringing'); }, 1900 + i * 1900);
+    });
+    $('phoneBtn').onclick = function () {
+      phone.classList.add('answered');
+      $('phoneBtn').hidden = true; $('phoneSays').hidden = false;
+      $('phoneSays').focus({ preventScroll: true });
+    };
 
     var bar = document.querySelector('.topbar');
     var onScroll = function () { bar.classList.toggle('scrolled', window.scrollY > 8); };
