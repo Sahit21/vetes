@@ -203,11 +203,10 @@ body:has(#quiz[open]){overflow:hidden}
 .danke h1,.danke h2{margin:0;font-weight:400;letter-spacing:-.028em;text-wrap:balance}.danke h1{font-size:clamp(38px,5.6cqw,68px);line-height:1.06}.danke h2{font-size:clamp(32px,4.4cqw,52px);line-height:1.1}
 .danke p{margin:22px auto 0;max-width:620px;font-size:20px;line-height:32px;color:#4a443c;text-wrap:pretty}
 .danke-video{margin:64px 0 0;aspect-ratio:16/9;border-radius:28px;background:var(--braun);color:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,3cqw,30px);overflow:hidden}.danke-video iframe,.danke-video video{width:100%;height:100%;border:0}
-.danke-termin{padding-top:120px}.danke-termin iframe{display:block;width:100%;min-height:760px;margin-top:48px;border:0}
+.danke-termin{padding-top:120px}.danke-kalender{min-height:800px;margin-top:48px}.danke-termin iframe{display:block;width:100%;min-height:760px;border:0}
 .danke-fuss{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 32px;padding:72px 24px 48px;font-size:15px}.danke-fuss a{min-height:44px;display:flex;align-items:center;color:#6b6153;text-decoration:none}.danke-fuss a:hover{text-decoration:underline}
 .danke-probe{margin:0!important;max-width:none!important;padding:10px 20px;background:#fbf0d8;font-size:15px!important;line-height:22px!important;text-align:center}
-@container seite (max-width:600px){.danke-innen{padding-top:48px}.danke p{font-size:18px;line-height:28px}.danke-video{margin-top:44px;border-radius:20px}.danke-termin{padding-top:84px}.danke-termin iframe{min-height:900px}}
+@container seite (max-width:600px){.danke-innen{padding-top:48px}.danke p{font-size:18px;line-height:28px}.danke-video{margin-top:44px;border-radius:20px}.danke-termin{padding-top:84px}.danke-kalender{min-height:920px}.danke-termin iframe{min-height:900px}}
 .kopf-cta{min-height:48px;padding:0 24px;display:flex;align-items:center;border-radius:999px;background:var(--k-farbe);color:var(--k-text);font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap}.kopf-cta:hover{background:var(--k-hover);color:var(--k-text)}
-.danke-cta{margin-top:48px;text-decoration:none}.danke-cta:hover{color:var(--k-text)}#termin{scroll-margin-top:0}html:has(.danke){scroll-behavior:smooth}
+.danke-cta{margin-top:48px;text-decoration:none}.danke-cta:hover{color:var(--k-text)}#kalender{scroll-margin-top:104px}
 @media (max-width:640px){.kopf-cta{min-height:46px;padding:0 18px;font-size:15px}.danke-cta{margin-top:36px}}
-@media (prefers-reduced-motion:reduce){html:has(.danke){scroll-behavior:auto}}
