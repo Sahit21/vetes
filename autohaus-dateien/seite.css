@@ -199,7 +199,7 @@ body:has(#quiz[open]){overflow:hidden}
 @media (max-width:600px){.q-kopf{padding:18px 14px 0 26px}.q-frage{padding:18px 26px 20px}.q-ergebnis{padding:18px 26px 32px}#quiz .q-frage h2,#quiz .q-ergebnis h2,#quiz .q-warten h2{font-size:30px;line-height:36px}.q-frage h2{min-height:72px}.q-optionen{gap:10px;margin-top:24px}.q-optionen button{min-height:62px;padding:10px 20px}.q-formular{margin-top:26px}.q-formular input{height:58px}.q-warten{padding:30px 26px 56px}}
 /* Danke-Seite */
 .danke{font-family:Switzer,Arial,sans-serif;color:#1f1a15;background:#fff;container:seite/inline-size}
-.danke-balken{background:var(--braun);color:#fff;padding:18px 24px 20px;text-align:center}.danke-balken p{margin:0;font-size:20px;line-height:28px}.danke-balken strong{font-weight:500}
+.danke-balken{background:var(--braun);color:#fff;padding:18px 24px 20px;text-align:center}.danke-balken p{margin:0;font-size:20px;line-height:28px}.danke-balken strong{display:block;font-weight:500}.danke-balken p{text-wrap:balance}
 .danke-fortschritt{width:min(420px,100%);height:8px;margin:12px auto 0;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}.danke-fortschritt span{display:block;width:75%;height:100%;border-radius:99px;background:#e0b05a;animation:danke-laden 1.4s cubic-bezier(.2,.7,.2,1) both}
 @keyframes danke-laden{from{width:0}}
 .danke-balken .danke-probe{margin-top:14px;font-size:15px;line-height:22px;color:#f2c56d}
@@ -207,15 +207,17 @@ body:has(#quiz[open]){overflow:hidden}
 .danke-logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#1f1a15;text-decoration:none;font:500 19px Erode,Georgia,serif;letter-spacing:.16em}
 .danke h1{margin:14px 0 0;font-weight:500;font-size:clamp(34px,4.4cqw,48px);line-height:1.1;letter-spacing:-.028em;text-wrap:balance}
 .danke-innen>p{margin:14px auto 0;max-width:680px;font-size:19px;line-height:29px;color:#4a443c;text-wrap:pretty}
-.danke-karte{max-width:680px;box-sizing:border-box;margin:28px auto 0;padding:18px 18px 28px;border:1px solid #ece7e0;border-radius:28px;background:#fff;box-shadow:0 30px 70px -36px rgba(60,35,15,.38)}
+.danke-karte{max-width:610px;box-sizing:border-box;margin:28px auto 0;padding:18px 18px 28px;border:1px solid #ece7e0;border-radius:28px;background:#fff;box-shadow:0 30px 70px -36px rgba(60,35,15,.38)}
 .danke-video{aspect-ratio:16/9;border-radius:16px;background:var(--braun);color:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,3cqw,28px);overflow:hidden}.danke-video iframe,.danke-video video{width:100%;height:100%;border:0}
 .danke-cta{margin-top:22px;text-decoration:none}.danke-cta:hover{color:var(--k-text)}
 .danke-klein{margin:14px 0 0;font-size:16px;line-height:23px;color:#4a443c}.danke-sterne{color:#00855a;letter-spacing:2px;margin-right:6px}
 .danke-logos{padding:72px 24px 0}
 .danke-fuss{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 32px;padding:56px 24px 48px;font-size:15px}.danke-fuss a{min-height:44px;display:flex;align-items:center;color:#6b6153;text-decoration:none}.danke-fuss a:hover{text-decoration:underline}
-@container seite (max-width:600px){.danke-balken{padding:20px 20px 22px}.danke-balken p{font-size:17px;line-height:25px}.danke-balken strong{display:block}.danke-innen{padding:24px 16px 0}.danke h1{margin-top:16px}.danke-innen>p{font-size:17px;line-height:26px}.danke-karte{margin-top:28px;padding:12px 12px 26px;border-radius:22px}.danke-video{border-radius:12px}.danke-cta{margin-top:24px}.danke-logos{padding-top:52px}}
+@container seite (max-width:600px){.danke-balken{padding:20px 20px 22px}.danke-balken p{font-size:17px;line-height:25px}.danke-innen{padding:24px 16px 0}.danke h1{margin-top:16px}.danke-innen>p{font-size:17px;line-height:26px}.danke-karte{margin-top:28px;padding:12px 12px 26px;border-radius:22px}.danke-video{border-radius:12px}.danke-cta{margin-top:24px}.danke-logos{padding-top:52px}}
 @media (prefers-reduced-motion:reduce){.danke-fortschritt span{animation:none}}
 .q-kopf{justify-content:flex-end}.q-kopf::before,.q-kopf::after{height:5px}
 .danke h1 span{display:block;text-wrap:balance;overflow-wrap:anywhere}
 @container seite (max-width:600px){.danke .danke-cta{display:flex;justify-content:center;width:100%;box-sizing:border-box;padding-left:12px;padding-right:12px;font-size:17px}}
 @container seite (max-width:340px){.danke .danke-cta{font-size:16px;gap:10px}}
+.danke-karte h2{margin:0 auto 14px;max-width:520px;font-weight:500;font-size:21px;line-height:28px;letter-spacing:-.01em;text-wrap:balance}
+@container seite (max-width:600px){.danke-karte h2{margin:8px 6px 16px;font-size:18px;line-height:25px}}
