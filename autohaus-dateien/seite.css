@@ -151,3 +151,6 @@ body:has(#quiz[open]){overflow:hidden}
 @keyframes lichtstreif{0%,42%{transform:translateX(-90px) rotate(18deg);animation-timing-function:ease-in-out}68%,100%{transform:translateX(320px) rotate(18deg)}}
 @keyframes wackeln{0%,70%,88%,100%{transform:rotate(0)}73%,79%,85%{transform:rotate(-1.6deg)}76%,82%{transform:rotate(1.6deg)}}
 @media (prefers-reduced-motion:reduce){.wackelt,.knopf::after{animation:none}}
+.verlust-kachel{background:#6e3f1f}
+.verlust-kachel .h-da{fill:#a47d5e}.verlust-kachel .h-weg{fill:#ff5f49}
+.verlust-kachel .frage-auch{color:#f2c56d}
