@@ -165,3 +165,19 @@ body:has(#quiz[open]){overflow:hidden}
 
 @media (prefers-reduced-motion:reduce){#anruf-verlauf li,.punkte i{animation:none!important}}
 @container seite (max-width:360px){.sys-m{min-height:545px}.m-bild{display:none}#anruf-verlauf{padding:14px 10px}#anruf-verlauf li{max-width:90%}}
+/* Abschluss und Footer in einer Kachel */
+.ende{background:#fff;padding:24px}
+.ende-kachel{--k-farbe:#e0b05a;--k-hover:#edc273;--k-text:#2a1407;--k-pfeil:#2a1407;--k-schein:rgba(0,0,0,.45);max-width:1192px;margin:0 auto;border-radius:32px;background:var(--braun);color:#fff}
+.ende-oben{display:flex;flex-direction:column;align-items:center;text-align:center;padding:84px 24px 76px}
+.ende-oben h2{margin:0;font-weight:600;font-size:clamp(31px,3.45cqw,50px);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+.ende-oben p{margin:18px 0 32px;font-size:19px;line-height:30px;color:#eadccf}
+.ende-links{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.2fr;gap:36px 32px;padding:48px 56px 44px;border-top:1px solid rgba(255,255,255,.16)}
+.ende-logo{align-self:start;display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Erode,Georgia,serif;font-weight:500;font-size:21px;letter-spacing:.18em}.ende-logo img{height:40px;width:auto}
+.ende nav{display:flex;flex-direction:column;align-items:flex-start}.ende h3{margin:0 0 8px;font-size:16.5px;line-height:24px;font-weight:600}
+.ende a{color:#fff}.ende nav a,.ende nav button{min-height:44px;display:flex;align-items:center;padding:0;border:0;background:none;color:#eadccf;font:400 16px/22px Switzer,Arial,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
+.ende nav a:hover,.ende nav button:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.ende-unten{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 56px 20px;border-top:1px solid rgba(255,255,255,.16);font-size:15px;line-height:22px;color:#d9c6b6}
+.ende-unten a{flex:none;width:44px;height:44px;margin-right:-11px;display:flex;align-items:center;justify-content:center}.ende-unten a:hover{color:#f2c56d}
+.ende a:focus-visible,.ende button:focus-visible{outline:3px solid #f2c56d;outline-offset:3px;border-radius:6px}.ende .knopf:focus-visible{border-radius:999px}
+@container seite (max-width:900px){.ende-links{grid-template-columns:repeat(3,auto);justify-content:space-between;padding:40px 32px 36px}.ende-logo{grid-column:1/-1}.ende-unten{padding:14px 32px 18px}}
+@container seite (max-width:600px){.ende{padding:12px}.ende-kachel{border-radius:26px}.ende-oben{padding:60px 20px 56px}.ende-links{grid-template-columns:1fr 1fr;padding:34px 20px 30px;gap:28px 12px}.ende nav a,.ende nav button{font-size:15.5px}.ende nav:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.ende nav:last-child h3{grid-column:1/-1}.ende-unten{padding:12px 20px 16px;font-size:14px}}
