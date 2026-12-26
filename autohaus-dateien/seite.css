@@ -210,3 +210,4 @@ body:has(#quiz[open]){overflow:hidden}
 .kopf-cta{min-height:48px;padding:0 24px;display:flex;align-items:center;border-radius:999px;background:var(--k-farbe);color:var(--k-text);font-size:16px;font-weight:500;text-decoration:none;white-space:nowrap}.kopf-cta:hover{background:var(--k-hover);color:var(--k-text)}
 .danke-cta{margin-top:48px;text-decoration:none}.danke-cta:hover{color:var(--k-text)}#kalender{scroll-margin-top:104px}
 @media (max-width:640px){.kopf-cta{min-height:46px;padding:0 18px;font-size:15px}.danke-cta{margin-top:36px}}
+.q-kopf{justify-content:flex-end}.q-kopf::before,.q-kopf::after{height:5px}

@@ -13,18 +13,17 @@ const CONFIG = {
 };
 
 const FRAGEN = [
-  ['anrufe_pro_tag', 'Wie viele Anrufe bekommt Ihr Autohaus am Tag?', ['Bis 20', '20 bis 50', '50 bis 100', 'Über 100']],
-  ['verpasst', 'Wie viele davon nimmt niemand an?', ['Fast keinen', 'Etwa jeden zehnten', 'Jeden fünften oder mehr', 'Weiß ich nicht']],
-  ['stosszeit', 'Wann klingelt es bei Ihnen am meisten?', ['Morgens', 'Mittags', 'Nachmittags', 'Den ganzen Tag']],
-  ['besetzt_bis', 'Bis wann geht bei Ihnen jemand ans Telefon?', ['Bis 17 Uhr', 'Bis 18 Uhr', 'Bis 19 Uhr oder länger']],
-  ['anliegen', 'Worum geht es am häufigsten?', ['Werkstatt und Service', 'Verkauf und Probefahrten', 'Teile und Zubehör', 'Ganz gemischt']],
-  ['personen', 'Wie viele Leute gehen ans Telefon?', ['Eine Person', 'Zwei bis drei', 'Vier oder mehr', 'Wer gerade Zeit hat']],
-  ['umgang', 'Was passiert mit einem verpassten Anruf?', ['Wir rufen zurück', 'Mailbox', 'Er bleibt oft liegen', 'Ganz verschieden']]
+  ['anrufe_pro_tag', 'Wie viele Anrufe bekommt Ihr Autohaus am Tag?', ['0 bis 50', '50 bis 200', '200 bis 500', 'Über 500']],
+  ['verpasst', 'Wie viele davon verpassen Sie?', ['Wenige', 'Durchschnittlich viele', 'Viele', 'Weiß ich nicht']],
+  ['anliegen', 'Worum geht es bei den meisten Anrufen?', ['Werkstatt und Service', 'Verkauf und Probefahrten', 'Teile und Zubehör', 'Allgemeine Fragen']],
+  ['auftragswert', 'Was ist ein Auftrag bei Ihnen im Schnitt wert?', ['Bis 250 €', '250 bis 500 €', '500 bis 1.000 €', 'Über 1.000 €']],
+  ['stress', 'Wie sehr stresst das Telefon Ihr Team?', ['Kaum', 'Manchmal', 'Oft', 'Jeden Tag']]
 ];
-const TAG = [15, 35, 75, 120];        // gerechnete Anrufe pro Tag je Antwort auf Frage 1
-const ANTEIL = [2, 10, 20, 10];       // verpasste Anrufe in Prozent je Antwort auf Frage 2
-const SPITZE = [[7, 8, 9], [11, 12, 13], [14, 15, 16], []];   // Stunden mit den meisten Anrufen je Antwort auf Frage 3
-const MINUTEN = 3;                    // angenommene Dauer eines Rückrufs
+// Annahmen für die Schätzung, je Antwort. Sie stehen auch in der Auswertungs-Mail.
+const TAG = [25, 125, 350, 500];      // Anrufe pro Tag
+const ANTEIL = [5, 10, 20, 10];       // verpasste Anrufe in Prozent
+const WERT = [150, 375, 750, 1000];   // Euro je Auftrag
+const AUFTRAG = 10;                   // nur jeder zehnte verpasste Anruf wäre ein Auftrag gewesen
 
 const dialog = document.getElementById('quiz');
 const inhalt = document.getElementById('quiz-inhalt');
@@ -36,21 +35,16 @@ function melden(name) {               // Zählt nur, wenn Pixel oder Tag Manager
   if (Array.isArray(window.dataLayer)) window.dataLayer.push({ event: name });
 }
 
-// Schätzung aus den Antworten. Die Uhrzeiten sind eine Verteilung nach der genannten Stoßzeit, keine Messung.
 function rechnen(a) {
-  const n = TAG[a[0]], q = ANTEIL[a[1]], monat = Math.max(5, Math.round(n * 22 * q / 500) * 5);
-  const zeiten = Array.from({ length: 10 + a[3] }, (_, i) => 7 + i);
-  const gewicht = zeiten.map((h) => (SPITZE[a[2]].includes(h) ? 2.2 : 1)), summe = gewicht.reduce((x, y) => x + y);
-  const genau = gewicht.map((g) => monat * g / summe), zahl = genau.map(Math.floor);
-  genau.map((g, i) => [g - zahl[i], i]).sort((x, y) => y[0] - x[0]).slice(0, monat - zahl.reduce((x, y) => x + y)).forEach(([, i]) => zahl[i]++);
-  return { anrufe_tag: n, anteil: q, woche: Math.round(n * 5 * q / 100), monat, jahr: monat * 12, rueckruf_stunden: Math.round(monat * MINUTEN / 60), stunden: zeiten.map((h, i) => [h, zahl[i]]), spitze: SPITZE[a[2]] };
+  const n = TAG[a[0]], q = ANTEIL[a[1]], w = WERT[a[3]], anrufe = n * 22, monat = Math.round(anrufe * q / 100), jahr = monat * 12;
+  return { anrufe_tag: n, anteil: q, auftragswert: w, auftrag_je_anrufe: AUFTRAG, anrufe_monat: anrufe, monat, jahr, auftraege_jahr: Math.round(jahr / AUFTRAG), umsatz_jahr: Math.round(jahr / AUFTRAG * w / 1000) * 1000 };
 }
 
 const PFEIL = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pfeil" d="M4 12h16M13 5l7 7-7 7"/><path class="haken" d="M4 12.5l5.500 5.500L20 6.500"/></svg>';
 
 function zeigen(html, oben) {
-  status.textContent = oben || `${schritt + 1} von ${FRAGEN.length}`;
-  dialog.style.setProperty('--fortschritt', Math.min(1, schritt / FRAGEN.length));
+  status.textContent = oben || `Frage ${schritt + 1} von ${FRAGEN.length}`;   // nur für Vorleseprogramme, sichtbar ist die Linie
+  dialog.style.setProperty('--fortschritt', Math.min(1, (schritt + 1) / (FRAGEN.length + 1)));
   inhalt.innerHTML = html;
   const h = inhalt.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
   dialog.scrollTop = 0;
@@ -66,7 +60,7 @@ function frage() {
 let warten = 0;
 function auswerten() {                // Kreis läuft einmal voll, dann kommt das Formular
   zeigen(`<div class="q-warten"><div class="q-kreis"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="74"/><circle class="lauf" cx="80" cy="80" r="74" pathLength="100"/></svg><span aria-hidden="true">0</span></div><h2>Ihre Analyse wird erstellt</h2><p></p></div>`, 'Einen Moment');
-  const texte = ['Anrufe werden hochgerechnet', 'Uhrzeiten werden verteilt', 'Übersicht wird zusammengestellt'];
+  const texte = ['Anrufe werden hochgerechnet', 'Auftragswert wird berechnet', 'Übersicht wird zusammengestellt'];
   const dauer = matchMedia('(prefers-reduced-motion: reduce)').matches ? 700 : 3400, start = performance.now();
   const lauf = inhalt.querySelector('.lauf'), zahl = inhalt.querySelector('.q-kreis span'), p = inhalt.querySelector('.q-warten p');
   cancelAnimationFrame(warten);
