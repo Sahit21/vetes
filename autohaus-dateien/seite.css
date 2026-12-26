@@ -151,3 +151,4 @@ body:has(#quiz[open]){overflow:hidden}
 .verlust-kachel{background:#47250f}
 .verlust-kachel .h-da{fill:#7f5b40}.verlust-kachel .h-weg{fill:#ff5f49}
 .verlust-kachel .frage-auch{color:#f2c56d}
+.knopf{white-space:nowrap}@media (max-width:359px){.knopf{padding:0 26px 0 30px;gap:12px}}
