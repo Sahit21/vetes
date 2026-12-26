@@ -210,7 +210,7 @@ body:has(#quiz[open]){overflow:hidden}
 .danke-karte{max-width:610px;box-sizing:border-box;margin:28px auto 0;padding:18px 18px 28px;border:1px solid #ece7e0;border-radius:28px;background:#fff;box-shadow:0 30px 70px -36px rgba(60,35,15,.38)}
 .danke-video{aspect-ratio:16/9;border-radius:16px;background:var(--braun);color:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,3cqw,28px);overflow:hidden}.danke-video iframe,.danke-video video{width:100%;height:100%;border:0}
 .danke-cta{margin-top:22px;text-decoration:none}.danke-cta:hover{color:var(--k-text)}
-.danke-klein{margin:14px 0 0;font-size:16px;line-height:23px;color:#4a443c}.danke-sterne{color:#00855a;letter-spacing:2px;margin-right:6px}
+.danke-klein{margin:20px 0 0;font-size:16px;line-height:23px;color:#4a443c}.danke-sterne{color:#00855a;letter-spacing:2px;margin-right:6px}
 .danke-logos{padding:72px 24px 0}
 .danke-fuss{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 32px;padding:56px 24px 48px;font-size:15px}.danke-fuss a{min-height:44px;display:flex;align-items:center;color:#6b6153;text-decoration:none}.danke-fuss a:hover{text-decoration:underline}
 @container seite (max-width:600px){.danke-balken{padding:20px 20px 22px}.danke-balken p{font-size:17px;line-height:25px}.danke-innen{padding:24px 16px 0}.danke h1{margin-top:16px}.danke-innen>p{font-size:17px;line-height:26px}.danke-karte{margin-top:28px;padding:12px 12px 26px;border-radius:22px}.danke-video{border-radius:12px}.danke-cta{margin-top:24px}.danke-logos{padding-top:52px}}
