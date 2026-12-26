@@ -1,9 +1,9 @@
 /* VETES Autohaus-Seite: Quiz-Pop-up, Formular, Video. Kein Framework nötig. */
 const CONFIG = {
   // Webhook, der das Formular annimmt (POST, JSON). Leer = Formular zeigt statt "Danke" einen Hinweis mit Telefonnummer.
-  formularUrl: '',
-  // Webhook für die Newsletter-Anmeldung (POST, JSON). Leer = Hinweis mit E-Mail-Adresse. Der Workflow muss die Bestätigungsmail verschicken.
-  newsletterUrl: '',
+  formularUrl: 'https://n8n.ssahit.de/webhook/autohaus-analyse',
+  // Webhook für die Newsletter-Anmeldung (POST, JSON). Leer = Hinweis mit E-Mail-Adresse. Der Workflow speichert nur, er verschickt noch keine Mail.
+  newsletterUrl: 'https://n8n.ssahit.de/webhook/autohaus-newsletter',
   // Verkaufsvideo: .mp4-Pfad oder Einbett-Link (YouTube-nocookie, Vimeo). Leer = nur Standbild ohne Abspielknopf.
   videoUrl: '',
   // Seite nach dem Absenden: Video und Kalender
@@ -11,6 +11,9 @@ const CONFIG = {
   datenschutzUrl: 'https://www.vetes-ai.de/datenschutz.html',
   telefon: '0661 97423950'
 };
+
+// Vorschau und lokaler Test: Ablauf zeigen, nichts verschicken
+const VORSCHAU = /\.vercel\.app$|^localhost$/.test(location.hostname);
 
 const FRAGEN = [
   ['anrufe_pro_tag', 'Wie viele Anrufe bekommt Ihr Autohaus am Tag?', ['0 bis 50', '50 bis 200', '200 bis 500', 'Über 500']],
@@ -99,7 +102,7 @@ async function senden(form) {
   if (!/^\S+@\S+\.\S+$/.test(feld('email'))) return zeige('Bitte geben Sie eine gültige E-Mail-Adresse ein.', 'email');
   if (feld('telefon').replace(/\D/g, '').length < 6) return zeige('Bitte geben Sie eine gültige Telefonnummer ein.', 'telefon');
   if (feld('webseite')) return danke(feld('name'));   // Spam-Falle
-  if (!CONFIG.formularUrl && /\.vercel\.app$|^localhost$/.test(location.hostname)) return danke(feld('name'), true);   // Vorschau: Ablauf zeigen, nichts verschicken
+  if (VORSCHAU) return danke(feld('name'), true);
   const hinweis = `Das hat gerade nicht geklappt. Bitte rufen Sie uns kurz an: ${CONFIG.telefon}`;
   if (!CONFIG.formularUrl) return zeige(hinweis);
   knopf.disabled = true;
@@ -158,8 +161,9 @@ news.addEventListener('submit', async (ev) => {
   zeige('');
   if (!feld('vorname')) { zeige('Bitte geben Sie Ihren Vornamen ein.'); news.elements.vorname.focus(); return; }
   if (!/^\S+@\S+\.\S+$/.test(feld('email'))) { zeige('Bitte geben Sie eine gültige E-Mail-Adresse ein.'); news.elements.email.focus(); return; }
-  const fertig = () => { news.reset(); zeige('Fast geschafft: Bitte bestätigen Sie den Link in der Mail, die wir Ihnen gerade schicken.', true); };
+  const fertig = () => { news.reset(); zeige('Danke. Wir melden uns, sobald der Newsletter startet.', true); };
   if (feld('webseite')) { fertig(); return; }   // Spam-Falle
+  if (VORSCHAU) return fertig();
   if (!CONFIG.newsletterUrl) { zeige(fehler); return; }
   knopf.disabled = true;
   try {
