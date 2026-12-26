@@ -28,8 +28,8 @@
 <div class="kopf-platz"></div>
 <main>
 <section style="position: relative; z-index: 2; max-width: 940px; margin: 0 auto; padding: clamp(28px, 3.4cqw, 48px) 24px 76px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; text-align: center">
-<p style="margin: 0 0 20px; font-size: 16px; line-height: 22px; font-weight: 600; color: #7d5f1f">Anruf-Analyse für Autohäuser</p>
-<h1 style="font-family: Erode, Georgia, serif; font-weight: 600; margin: 0 0 clamp(28px, 2.8cqw, 40px); font-size: clamp(37px, 4.75cqw, 68px); line-height: 1.04; letter-spacing: -.022em; text-wrap: balance">Wie viele Anrufe gehen in Ihrem Autohaus verloren?</h1>
+<div class="buehne"><p>Anruf-Analyse für Autohäuser</p>
+<h1 style="font-family: Erode, Georgia, serif; font-weight: 600; margin: 0 0 clamp(28px, 2.8cqw, 40px); font-size: clamp(37px, 4.75cqw, 68px); line-height: 1.04; letter-spacing: -.022em; text-wrap: balance">Wie viele Anrufe gehen in Ihrem Autohaus verloren?</h1></div>
 <div class="vsl" style="container-type: inline-size; position: relative; z-index: 1">
 <img class="nur-breit" src="/autohaus-dateien/kabel-links.webp" alt="" style="position: absolute; z-index: -1; pointer-events: none; width: 144.4cqw; height: auto; max-width: none; left: -133.3cqw; top: -50.3cqw">
 <img class="nur-breit klingelt" src="/autohaus-dateien/hoerer-rechts.webp" alt="Alter Telefonhörer, dessen goldenes Kabel hinter dem Video entlangläuft" style="position: absolute; z-index: -1; pointer-events: none; width: 61.1cqw; height: auto; max-width: none; left: 87.5cqw; top: 10.8cqw">
@@ -112,7 +112,7 @@
 
 </div>
 <dialog id="quiz" aria-label="Vier Fragen zu Ihren Anrufen">
-<div class="q-kopf"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path fill="#1a1610" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1.020z"></path></svg></span><div>Assistent von VETES<small id="quiz-status"></small></div><button type="button" data-zu aria-label="Schließen"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div>
+<div class="q-kopf"><span id="quiz-status"></span><button type="button" data-zu aria-label="Schließen"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div>
 <div id="quiz-inhalt"></div>
 </dialog>
 <script src="/autohaus-dateien/quiz.js" defer></script>

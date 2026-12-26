@@ -21,38 +21,27 @@ button{font-family:Switzer,Arial,sans-serif}
 :focus-visible{outline:3px solid #a06f12;outline-offset:3px}
 .vsl-film{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
 #quiz{font-family:Switzer,Arial,sans-serif;color:#1f1a15;border:0;padding:0;background:none;width:min(600px,calc(100vw - 32px));max-width:none;max-height:none;height:fit-content;margin:56px auto;overflow:visible}
-#quiz.breit{width:min(900px,calc(100vw - 32px))}
 #quiz::backdrop{background:rgba(34,27,20,.72)}
 body:has(#quiz[open]){overflow:hidden}
 #quiz[open]{position:fixed;inset:0;max-height:calc(100dvh - 32px);margin:auto;overflow:auto;border-radius:20px;background:#fff;box-shadow:0 40px 90px -30px rgba(20,14,6,.6)}
 #quiz h2,#quiz h3{font-family:Erode,Georgia,serif;font-weight:500;margin:0;text-wrap:balance}
 #quiz h2:focus{outline:none}
-.q-kopf{position:sticky;top:0;z-index:1;background:#2a241e;color:#fcf9f2;padding:18px 20px 18px 26px;display:flex;align-items:center;gap:14px}
-.q-kopf>span{width:46px;height:46px;flex:none;border-radius:50%;background:#c99a45;display:flex;align-items:center;justify-content:center}
-.q-kopf div{flex:1;min-width:0;font-size:17px;line-height:22px;font-weight:600}
-.q-kopf small{display:block;font-size:14.5px;line-height:20px;font-weight:400;color:#d9ccb6}
-.q-kopf button{width:46px;height:46px;flex:none;border:0;border-radius:50%;background:none;color:#fcf9f2;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.q-frage{padding:30px 26px 22px;display:flex;flex-direction:column;gap:24px}
-.q-kopftext{min-height:100px}
-.q-kopftext p{margin:0 0 8px;font-size:17px;line-height:25px;color:#4a443c}
-.q-frage h2{font-size:30px;line-height:37px}
-.q-optionen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.q-optionen button{font-size:17px;font-weight:500;line-height:22px;text-align:left;color:#1f1a15;background:#fbf7ef;border:1px solid #ded4c1;border-radius:10px;min-height:72px;padding:12px 16px;cursor:pointer}
-.q-optionen button:hover,.q-optionen .gewaehlt{background:#eedbb5;border-color:#b98b2c}
-.q-fuss{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:15px;color:#6b6153}
-.q-fuss button{font-size:15px;color:#1f1a15;background:none;border:0;text-decoration:underline;min-height:44px;padding:0 4px;cursor:pointer}
-.q-ergebnis{padding:28px 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:32px 40px}
-.q-schaetzung{container-type:inline-size;min-width:0}
-.q-klein{font-size:15px;font-weight:600;color:#8a6a26}
-.q-schaetzung h2{margin:6px 0 16px!important;font-size:31px;line-height:36px}
-.q-diagramm{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));align-items:end;height:210px;border-bottom:1px solid #cfc4b0;padding-bottom:7px}
-.q-diagramm div{display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
-.q-diagramm i,.q-legende i{aspect-ratio:1;border-radius:50%;background:#3a2f25}
-.q-diagramm i.weg,.q-legende i.weg{background:#c8891f}
-.q-achse{display:flex;justify-content:space-between;font-size:14px;color:#6b6153;margin-top:7px}
-.q-legende{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:16px;line-height:24px}
-.q-legende span{display:inline-flex;align-items:center;gap:8px}.q-legende i{width:13px}.q-legende b{font-weight:600}
-.q-schaetzung p{margin:12px 0 0;font-size:15px;line-height:22px;color:#6b6153}
+.q-kopf{display:flex;align-items:center;justify-content:space-between;padding:22px 22px 0 36px}
+.q-kopf span{font-size:15.5px;line-height:22px;font-weight:600;color:#7d5f1f}
+.q-kopf button{width:46px;height:46px;border:0;border-radius:50%;background:#f6f1e7;color:#1f1a15;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.q-kopf button:hover{background:#eee5d3}
+.q-frage{padding:12px 36px 22px}
+#quiz .q-frage h2,#quiz .q-ergebnis h2{font-weight:600;font-size:36px;line-height:41px;letter-spacing:-.015em}
+.q-frage h2{min-height:82px}
+.q-optionen{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.q-optionen button{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 20px 12px 22px;font-size:18.5px;line-height:25px;font-weight:500;text-align:left;color:#1f1a15;background:#fff;border:1px solid #ded4c1;border-radius:12px;cursor:pointer;transition:background .15s,border-color .15s}
+.q-optionen svg{flex:none}.q-optionen .haken,.q-optionen .gewaehlt .pfeil{display:none}.q-optionen .gewaehlt .haken{display:inline}
+.q-optionen button:hover{border-color:#b98b2c;background:#fdf9f1}.q-optionen button.gewaehlt{background:#f6e7c8;border-color:#b98b2c}
+.q-fuss{display:flex;align-items:center;min-height:48px;margin-top:10px;font-size:15.5px;color:#6b6153}
+.q-fuss button{font-size:15.5px;color:#1f1a15;background:none;border:0;text-decoration:underline;min-height:44px;padding:0;cursor:pointer}
+.q-ergebnis{padding:12px 36px 30px}
+.q-ergebnis>p{margin:12px 0 0;font-size:16.5px;line-height:25px;color:#4a443c}
+.q-formular{margin-top:26px;padding-top:24px;border-top:1px solid #e6dcc9}
 .q-formular{display:flex;flex-direction:column;gap:12px;min-width:0}
 .q-formular h3{font-size:25px;line-height:31px}
 .q-formular p{margin:0 0 4px;font-size:16.5px;line-height:25px;color:#4a443c}
@@ -63,7 +52,7 @@ body:has(#quiz[open]){overflow:hidden}
 .q-formular button,.q-danke a{font-size:17px;font-weight:600;color:#fcf9f2;background:#2a241e;border:0;border-radius:9px;min-height:56px;cursor:pointer}
 .q-formular button:disabled{opacity:.6;cursor:wait}
 .q-hinweis{font-size:14px;line-height:20px;color:#6b6153}
-.q-danke{padding:44px 26px;display:flex;flex-direction:column;gap:14px}
+.q-danke{padding:12px 36px 40px;display:flex;flex-direction:column;gap:14px}
 .q-danke h2{font-size:32px;line-height:38px}.q-danke p{margin:0;font-size:17px;line-height:26px;color:#4a443c}
 .q-danke a{align-self:flex-start;margin-top:6px;padding:0 26px;display:flex;align-items:center;text-decoration:none}
 .kopf{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);width:min(1192px,calc(100% - 48px));height:68px;box-sizing:border-box;padding:0 10px 0 22px;display:flex;align-items:center;gap:26px;background:#fff;border:1px solid #e8e0d2;border-radius:999px;box-shadow:0 10px 30px -14px rgba(60,42,16,.28);font-family:Switzer,Arial,sans-serif}
@@ -146,3 +135,10 @@ body:has(#quiz[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){#anruf-verlauf li{transition:none}}
 .sys-m h3{white-space:nowrap}
 @container seite (max-width:360px){.sys-m{padding:24px 20px 18px}.sys-m h3{font-size:23px}}
+@media (max-width:600px){.q-kopf{padding:16px 14px 0 22px}.q-frage{padding:8px 22px 14px}.q-ergebnis{padding:8px 22px 24px}.q-danke{padding:8px 22px 30px}#quiz .q-frage h2,#quiz .q-ergebnis h2{font-size:29px;line-height:34px}.q-frage h2{min-height:68px}.q-optionen{margin-top:20px}.q-optionen button{min-height:60px;font-size:17.5px;padding-left:18px}}
+.buehne{position:relative;width:100%}
+.buehne p{margin:0 0 20px;font-size:16px;line-height:22px;font-weight:600;color:#7d5f1f}
+.buehne::before{content:"";position:absolute;z-index:-1;left:50%;transform:translateX(-50%);width:min(1500px,100cqw - 48px);top:-300px;bottom:-9cqw;border-radius:0 0 40px 40px;background:#f1dfba}
+@container seite (max-width:600px){.buehne::before{width:calc(100cqw - 24px);bottom:-16cqw;border-radius:0 0 28px 28px}}
+@container seite (max-width:600px){.buehne::before{width:100cqw}}
+@media (max-width:600px){#quiz .q-frage h2{font-size:26px;line-height:31px}.q-frage h2{min-height:62px}}
