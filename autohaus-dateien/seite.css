@@ -1,9 +1,7 @@
 @font-face{font-family:Erode;src:url(/autohaus-dateien/erode-500.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:Erode;src:url(/autohaus-dateien/erode-500-italic.woff2) format("woff2");font-weight:500;font-style:italic}
 @font-face{font-family:Switzer;src:url(/autohaus-dateien/switzer-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Switzer;src:url(/autohaus-dateien/switzer-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Switzer;src:url(/autohaus-dateien/switzer-600.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Erode;src:url(/autohaus-dateien/erode-600.woff2) format("woff2");font-weight:600;font-display:swap}
 body{margin:0}
 .vsl{width:min(720px,50cqw)}
 .klingelt{transform-origin:16% 70%;animation:klingeln 3.6s 1s 4 linear}
@@ -24,14 +22,14 @@ button{font-family:Switzer,Arial,sans-serif}
 #quiz::backdrop{background:rgba(34,27,20,.72)}
 body:has(#quiz[open]){overflow:hidden}
 #quiz[open]{position:fixed;inset:0;max-height:calc(100dvh - 32px);margin:auto;overflow:auto;border-radius:20px;background:#fff;box-shadow:0 40px 90px -30px rgba(20,14,6,.6)}
-#quiz h2,#quiz h3{font-family:Erode,Georgia,serif;font-weight:500;margin:0;text-wrap:balance}
+#quiz h2,#quiz h3{font-family:Switzer,Arial,sans-serif;font-weight:600;margin:0;text-wrap:balance}
 #quiz h2:focus{outline:none}
 .q-kopf{display:flex;align-items:center;justify-content:space-between;padding:22px 22px 0 36px}
 .q-kopf span{font-size:15.5px;line-height:22px;font-weight:600;color:#7d5f1f}
 .q-kopf button{width:46px;height:46px;border:0;border-radius:50%;background:#f6f1e7;color:#1f1a15;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .q-kopf button:hover{background:#eee5d3}
 .q-frage{padding:12px 36px 22px}
-#quiz .q-frage h2,#quiz .q-ergebnis h2{font-weight:600;font-size:36px;line-height:41px;letter-spacing:-.015em}
+#quiz .q-frage h2,#quiz .q-ergebnis h2{font-weight:600;font-size:34px;line-height:40px;letter-spacing:-.022em}
 .q-frage h2{min-height:82px}
 .q-optionen{display:flex;flex-direction:column;gap:10px;margin-top:26px}
 .q-optionen button{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 20px 12px 22px;font-size:18.5px;line-height:25px;font-weight:500;text-align:left;color:#1f1a15;background:#fff;border:1px solid #ded4c1;border-radius:12px;cursor:pointer;transition:background .15s,border-color .15s}
@@ -76,23 +74,23 @@ body:has(#quiz[open]){overflow:hidden}
 @media (max-width:760px){.logos{flex-direction:column;align-items:stretch}.logos-fenster{flex:none}.logos-satz{gap:48px;padding-right:48px}}
 @media (prefers-reduced-motion:reduce){.logos-band{animation:none;width:auto}.logos-satz{flex:1;flex-wrap:wrap;gap:22px 40px;padding:0}.logos-satz[aria-hidden]{display:none}.logos-fenster{-webkit-mask:none;mask:none}}
 .verlust{position:relative}
-.frage-auch{margin:26px 0 0;font-family:Erode,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(44px,5.4cqw,76px);line-height:1.05;letter-spacing:-.02em;color:#a06f12}
+.frage-auch{margin:26px 0 0;font-family:Switzer,Arial,sans-serif;font-weight:600;font-size:clamp(44px,5.4cqw,76px);line-height:1.05;letter-spacing:-.028em;color:#a06f12}
 .verlust-kachel{position:relative;z-index:1;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:72px 48px 0;border-radius:32px;background:#2a241e;color:#fcf9f2;box-shadow:0 40px 70px -34px rgba(42,36,30,.6)}
 .verlust-kachel .h-da{fill:#8d8171}.verlust-kachel .h-weg{fill:#e5564a}
 .verlust-kachel .frage-auch{color:#dcae5c}
 .verlust{--u:1px}
-.verlust-kachel .frage-auch{margin:28px 0 0;padding-bottom:calc(var(--u)*100);font-size:calc(var(--u)*76);line-height:calc(var(--u)*80);white-space:nowrap}
+.verlust-kachel .frage-auch{margin:28px 0 0;padding-bottom:calc(var(--u)*100);font-size:calc(var(--u)*70);line-height:calc(var(--u)*80);white-space:nowrap}
 .schnur{position:relative;z-index:2;height:calc(var(--u)*236);pointer-events:none}
 .schnur img{position:absolute;left:50%;max-width:none}
 .schnur-breit{width:1000px;height:620px;margin-left:-500px;top:-140px}
-.genau{margin:0 0 84px;font-family:Erode,Georgia,serif;font-weight:600;font-size:56px;line-height:62px;letter-spacing:-.018em;text-align:center}
+.genau{margin:0 0 84px;font-family:Switzer,Arial,sans-serif;font-weight:600;font-size:56px;line-height:62px;letter-spacing:-.022em;text-align:center}
 .genau em{display:block;color:#a06f12;white-space:nowrap}
 .schnur-schmal{display:none;width:calc(var(--u)*400);height:calc(var(--u)*350);margin-left:calc(var(--u)*-200);top:calc(var(--u)*-80)}
-@container seite (max-width:1000px){.verlust-kachel{--u:1.5px;padding:48px 24px 0;border-radius:24px}.verlust-kachel .frage-auch{padding-bottom:calc(var(--u)*60);font-size:calc(var(--u)*42);line-height:calc(var(--u)*46)}.schnur{--u:1.5px;height:calc(var(--u)*132)}.schnur-breit{display:none}.schnur-schmal{display:block}.genau{--u:1.5px;margin-bottom:64px;font-size:calc(var(--u)*24);line-height:calc(var(--u)*38)}.genau em{font-size:calc(var(--u)*30)}}
+@container seite (max-width:1000px){.verlust-kachel{--u:1.5px;padding:48px 24px 0;border-radius:24px}.verlust-kachel .frage-auch{padding-bottom:calc(var(--u)*60);font-size:calc(var(--u)*38);line-height:calc(var(--u)*46)}.schnur{--u:1.5px;height:calc(var(--u)*132)}.schnur-breit{display:none}.schnur-schmal{display:block}.genau{--u:1.5px;margin-bottom:64px;font-size:calc(var(--u)*24);line-height:calc(var(--u)*38)}.genau em{font-size:calc(var(--u)*27)}}
 @container seite (max-width:600px){.verlust-kachel{padding:40px 16px 0}.verlust-kachel,.schnur,.genau{--u:1px}.verlust-kachel h2{font-size:28px!important;line-height:1.15!important}.verlust-kachel .frage-auch{margin-top:20px}}
 .news{background:#fff;padding:72px 24px}
 .news-kachel{max-width:1192px;margin:0 auto;box-sizing:border-box;padding:48px;border-radius:28px;background:#f6f1e7;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;align-items:center}
-.news h2{margin:0;font-family:Erode,Georgia,serif;font-weight:600;font-size:36px;line-height:41px;letter-spacing:-.015em;text-wrap:balance}
+.news h2{margin:0;font-family:Switzer,Arial,sans-serif;font-weight:600;font-size:36px;line-height:41px;letter-spacing:-.022em;text-wrap:balance}
 .news p{margin:12px 0 0;font-size:16.5px;line-height:26px;color:#4a443c}
 .news-felder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr) auto;gap:12px;align-items:end}
 .news label{display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:20px;font-weight:600}
@@ -107,7 +105,7 @@ body:has(#quiz[open]){overflow:hidden}
 @container seite (max-width:1000px){.news-kachel{grid-template-columns:minmax(0,1fr);padding:36px}}
 @container seite (max-width:600px){.news{padding:48px 24px}.news-kachel{padding:32px 22px;border-radius:24px}.news h2{font-size:30px;line-height:35px}.news-felder{grid-template-columns:minmax(0,1fr);gap:16px}}
 .nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.sys h3{font-family:Erode,Georgia,serif;font-weight:600;margin:0;font-size:23px;line-height:29px}
+.sys h3{font-family:Switzer,Arial,sans-serif;font-weight:600;margin:0;letter-spacing:-.012em;font-size:21.5px;line-height:29px}
 .sys-k p{margin:6px 0 0;font-size:16.5px;line-height:25px;color:#4a443c}.sys-k p b{display:block;font-weight:600;color:#7d5f1f}
 .sys-k{transition:border-color .4s,box-shadow .4s}.sys-k.da{border-color:#c99a45!important;box-shadow:0 0 0 3px rgba(201,154,69,.22),0 22px 40px -26px rgba(70,52,38,.45)!important}
 .anrufe{display:flex;flex-direction:column;gap:8px;margin-top:16px}
@@ -123,7 +121,7 @@ body:has(#quiz[open]){overflow:hidden}
 #anruf-verlauf{list-style:none;margin:0;padding:18px 0 12px;flex:1;display:flex;flex-direction:column;gap:11px}
 #anruf-verlauf li{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;font-size:16.5px;line-height:23px}#anruf-verlauf li.an{opacity:1;transform:none}
 #anruf-verlauf .z-v{padding-left:14px;border-left:3px solid #c99a45}
-#anruf-verlauf .z-a{padding-left:17px;font-family:Erode,Georgia,serif;font-style:italic;font-weight:500;font-size:19px;line-height:25px;color:#f1dcae}
+#anruf-verlauf .z-a{padding-left:17px;font-family:Switzer,Arial,sans-serif;font-weight:500;font-size:16.5px;line-height:23px;color:#f1dcae}
 #anruf-verlauf .z-t{display:flex;align-items:center;gap:9px;padding-left:17px;font-size:14.5px;line-height:20px;color:#c9bca6}#anruf-verlauf .z-t::before{content:"";flex:none;width:11px;height:6px;margin-top:-4px;border-left:2px solid #dcae5c;border-bottom:2px solid #dcae5c;transform:rotate(-45deg)}
 .m-fuss{font-size:14px;line-height:20px;color:#b3a690}
 .sys-punkte{display:none}
@@ -138,7 +136,6 @@ body:has(#quiz[open]){overflow:hidden}
 @media (max-width:600px){.q-kopf{padding:16px 14px 0 22px}.q-frage{padding:8px 22px 14px}.q-ergebnis{padding:8px 22px 24px}.q-danke{padding:8px 22px 30px}#quiz .q-frage h2,#quiz .q-ergebnis h2{font-size:29px;line-height:34px}.q-frage h2{min-height:68px}.q-optionen{margin-top:20px}.q-optionen button{min-height:60px;font-size:17.5px;padding-left:18px}}
 .buehne{position:relative;width:100%}
 .buehne p{margin:0 0 20px;font-size:16px;line-height:22px;font-weight:600;color:#7d5f1f}
-.buehne::before{content:"";position:absolute;z-index:-1;left:50%;transform:translateX(-50%);width:min(1500px,100cqw - 48px);top:-300px;bottom:-9cqw;border-radius:0 0 40px 40px;background:#f1dfba}
-@container seite (max-width:600px){.buehne::before{width:calc(100cqw - 24px);bottom:-16cqw;border-radius:0 0 28px 28px}}
-@container seite (max-width:1000px){.buehne::before{width:100cqw}}
 @media (max-width:600px){#quiz .q-frage h2{font-size:26px;line-height:31px}.q-frage h2{min-height:62px}}
+#oben em{font-style:normal}
+#quiz h3{letter-spacing:-.012em}
