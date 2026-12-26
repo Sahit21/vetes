@@ -224,3 +224,27 @@ body:has(#quiz[open]){overflow:hidden}
 /* Terminseite und Bestätigung */
 .termin{max-width:1040px}.termin-kalender{min-height:800px;margin-top:28px}.termin-kalender iframe{display:block;width:100%;min-height:760px;border:0}.termin .danke-klein a{color:inherit}.termin>.danke-cta{margin-top:32px}
 @container seite (max-width:600px){.termin-kalender{min-height:920px}.termin-kalender iframe{min-height:900px}}
+
+/* Vorher und nachher */
+.wandel{max-width:1080px;margin:104px auto 0}
+.wandel h2{margin:0 0 44px;text-align:center;font-weight:600;font-size:clamp(31px,3.45cqw,50px);line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wandel table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:left;font-size:18px;line-height:27px}
+.wandel th,.wandel td{box-sizing:border-box;padding:28px 32px;vertical-align:middle;text-wrap:pretty}
+.wandel thead th{padding-top:24px;padding-bottom:20px;font-size:19px;font-weight:600}
+.wandel thead th:nth-child(2){color:#6b6153}
+.wandel tr>:first-child{width:23%;padding-left:0;padding-right:16px;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.wandel tbody tr>*{border-top:1px solid #e3dfd9}
+.wandel td:nth-child(2){color:#5f574b}
+.wandel tr>:nth-child(3){width:41%;background:var(--braun);color:#fff}
+.wandel tbody tr>:nth-child(3){border-top-color:rgba(255,255,255,.16);font-weight:500}
+.wandel thead th:nth-child(3){border-radius:24px 24px 0 0;color:#f2c56d}
+.wandel tbody tr:last-child>:nth-child(3){border-radius:0 0 24px 24px;padding-bottom:34px}
+@container seite (max-width:760px){.wandel{margin-top:76px}.wandel h2{margin-bottom:28px}.wandel table,.wandel tbody,.wandel tr,.wandel tbody th,.wandel td{display:block;width:auto!important}
+.wandel thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wandel tbody tr{margin-top:16px;border:1px solid #e3dfd9;border-radius:20px;overflow:hidden}
+.wandel tbody tr>*{border:0;padding:18px 22px 20px;font-size:17px;line-height:25px}
+.wandel tbody tr>:first-child{padding:20px 22px 0;font-size:21px;line-height:27px}
+.wandel tbody td:nth-child(2){padding-top:12px}
+.wandel tbody tr>:nth-child(3),.wandel tbody tr:last-child>:nth-child(3){border-radius:0;padding-bottom:20px}
+.wandel td::before{content:attr(data-t);display:block;margin-bottom:2px;font-size:15px;line-height:21px;font-weight:600;color:#6b6153}.wandel td:nth-child(3)::before{color:#f2c56d}}
