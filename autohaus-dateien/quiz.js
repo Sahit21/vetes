@@ -139,6 +139,7 @@ news.addEventListener('submit', async (ev) => {
   const zeige = (text, ok) => { m.textContent = text; m.classList.toggle('ok', !!ok); };
   const fehler = 'Das hat gerade nicht geklappt. Schreiben Sie uns kurz an info@vetes-ai.de.';
   zeige('');
+  if (!feld('vorname')) { zeige('Bitte geben Sie Ihren Vornamen ein.'); news.elements.vorname.focus(); return; }
   if (!/^\S+@\S+\.\S+$/.test(feld('email'))) { zeige('Bitte geben Sie eine gültige E-Mail-Adresse ein.'); news.elements.email.focus(); return; }
   const fertig = () => { news.reset(); zeige('Fast geschafft: Bitte bestätigen Sie den Link in der Mail, die wir Ihnen gerade schicken.', true); };
   if (feld('webseite')) { fertig(); return; }   // Spam-Falle
