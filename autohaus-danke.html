@@ -10,24 +10,34 @@
 <link rel="stylesheet" href="/autohaus-dateien/seite.css">
 </head>
 <body style="margin:0">
-<header class="kopf"><a class="kopf-logo" href="/autohaus" aria-label="VETES, zurück zur Autohaus-Seite"><img src="/autohaus-dateien/logo-vetes.webp" alt="" height="38"><span>VETES</span></a><a class="kopf-cta" href="#kalender">Termin vereinbaren</a></header>
-<div class="danke"><div class="kopf-platz"></div><p class="danke-probe" id="probe" hidden>Vorschau: Es wurde nichts verschickt.</p>
-<main>
-<section class="danke-innen"><h1 id="danke-titel">Danke. Ihre Analyse ist unterwegs.</h1><p>Sie kommt gleich per Mail. Schauen Sie sich in der Zwischenzeit dieses kurze Video an.</p>
+<div class="danke">
+<div class="danke-balken" role="status"><p><strong>Fast geschafft.</strong> Ihre Analyse kommt gleich per Mail.</p><div class="danke-fortschritt" aria-hidden="true"><span></span></div><p class="danke-probe" id="probe" hidden>Vorschau: Es wurde nichts verschickt.</p></div>
+<main class="danke-innen">
+<a class="danke-logo" href="/autohaus" aria-label="VETES, zurück zur Autohaus-Seite"><img src="/autohaus-dateien/logo-vetes.webp" alt="" height="38"><span>VETES</span></a>
+<h1>So geht in Ihrem Autohaus kein Anruf mehr verloren</h1>
+<p><span id="danke-name">Danke für Ihre Antworten.</span> Schauen Sie sich dieses kurze Video an, bis Ihre Analyse da ist.</p>
+<div class="danke-karte">
 <!-- Video: Inhalt dieses Kastens durch <video> oder <iframe> ersetzen -->
 <div class="danke-video">Video folgt</div>
-<a class="knopf danke-cta" href="#kalender">Termin vereinbaren</a></section>
-<section class="danke-innen danke-termin" id="termin"><h2>Sollen wir uns das bei Ihnen genauer ansehen?</h2><p>Ihre Analyse ist eine Schätzung. Im Erstgespräch schauen wir gemeinsam, wo bei Ihnen wirklich Anrufe verloren gehen und ob sich ein Assistent für Sie lohnt.</p>
-<div class="danke-kalender" id="kalender"><iframe src="https://api.leadconnectorhq.com/widget/booking/vXFzt3zoVGayr6dcCoHD" title="Termin für das Erstgespräch aussuchen" scrolling="yes"></iframe></div></section>
-</main>
+<a class="knopf danke-cta" href="/erstgespraech">Termin vereinbaren</a>
+<p class="danke-klein">30 Minuten, kostenlos und unverbindlich</p>
+<p class="danke-klein"><span aria-hidden="true" class="danke-sterne">★★★★★</span> 5,0 auf Trustpilot</p>
+</div></main>
+<section class="danke-logos"><div class="logos">
+<p>Im Einsatz bei diesen Autohäusern</p>
+<div class="logos-fenster"><div class="logos-band">
+<div class="logos-satz"><img src="/autohaus-dateien/logo-amthauer.jpg" alt="Auto Amthauer" style="height: 46px; width: auto"><img src="/autohaus-dateien/logo-simon.png" alt="Simon Autohaus" style="height: 44px; width: auto"><img src="/autohaus-dateien/logo-benkert.png" alt="Autohaus Benkert" style="height: 28px; width: auto"><img src="/autohaus-dateien/logo-habfast.png" alt="Karosseriebau Habfast" style="height: 44px; width: auto"><img src="/autohaus-dateien/logo-burmann.jpg" alt="Autohaus Burmann" style="height: 24px; width: auto"></div>
+<div class="logos-satz" aria-hidden="true"><img src="/autohaus-dateien/logo-amthauer.jpg" alt="" style="height: 46px; width: auto"><img src="/autohaus-dateien/logo-simon.png" alt="" style="height: 44px; width: auto"><img src="/autohaus-dateien/logo-benkert.png" alt="" style="height: 28px; width: auto"><img src="/autohaus-dateien/logo-habfast.png" alt="" style="height: 44px; width: auto"><img src="/autohaus-dateien/logo-burmann.jpg" alt="" style="height: 24px; width: auto"></div>
+<div class="logos-satz" aria-hidden="true"><img src="/autohaus-dateien/logo-amthauer.jpg" alt="" style="height: 46px; width: auto"><img src="/autohaus-dateien/logo-simon.png" alt="" style="height: 44px; width: auto"><img src="/autohaus-dateien/logo-benkert.png" alt="" style="height: 28px; width: auto"><img src="/autohaus-dateien/logo-habfast.png" alt="" style="height: 44px; width: auto"><img src="/autohaus-dateien/logo-burmann.jpg" alt="" style="height: 24px; width: auto"></div>
+<div class="logos-satz" aria-hidden="true"><img src="/autohaus-dateien/logo-amthauer.jpg" alt="" style="height: 46px; width: auto"><img src="/autohaus-dateien/logo-simon.png" alt="" style="height: 44px; width: auto"><img src="/autohaus-dateien/logo-benkert.png" alt="" style="height: 28px; width: auto"><img src="/autohaus-dateien/logo-habfast.png" alt="" style="height: 44px; width: auto"><img src="/autohaus-dateien/logo-burmann.jpg" alt="" style="height: 24px; width: auto"></div>
+</div></div></div></section>
 <footer class="danke-fuss"><a href="tel:+4966197423950">0661 97423950</a><a href="mailto:info@vetes-ai.de">info@vetes-ai.de</a><a href="https://www.vetes-ai.de/impressum.html">Impressum</a><a href="https://www.vetes-ai.de/datenschutz.html">Datenschutz</a></footer></div>
 <script>
 try { const d = JSON.parse(sessionStorage.getItem('vetes-danke') || '{}');
-  if (d.name) document.getElementById('danke-titel').textContent = 'Danke, ' + d.name + '. Ihre Analyse ist unterwegs.';
+  if (d.name) document.getElementById('danke-name').textContent = 'Danke, ' + d.name + '.';
   document.getElementById('probe').hidden = !d.vorschau; } catch { /* Standardtext bleibt */ }
 window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
-<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
