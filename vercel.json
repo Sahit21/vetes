@@ -19,6 +19,22 @@
     {
       "source": "/qr-dashboard",
       "destination": "https://n8n.ssahit.de/webhook/qr-dashboard"
+    },
+    {
+      "source": "/autohaus-danke-erstgespraech",
+      "destination": "/autohaus-erstgespraech"
+    },
+    {
+      "source": "/autohaus-danke-gebucht",
+      "destination": "/autohaus-gebucht"
+    },
+    {
+      "source": "/autohaus-mail-erstgespraech",
+      "destination": "/autohaus-erstgespraech"
+    },
+    {
+      "source": "/autohaus-mail-gebucht",
+      "destination": "/autohaus-gebucht"
     }
   ]
 }

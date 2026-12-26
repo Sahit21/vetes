@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Termin aussuchen | VETES</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/autohaus-dateien/seite.css">
+</head>
+<body style="margin:0">
+<div class="danke">
+<main class="danke-innen termin">
+<a class="danke-logo" href="/autohaus" aria-label="VETES, zurück zur Autohaus-Seite"><img src="/autohaus-dateien/logo-vetes.webp" alt="" height="38"><span>VETES</span></a>
+<h1 id="titel">Lassen Sie sich beraten</h1>
+<p id="text">Suchen Sie sich einen Termin aus. Wir schauen gemeinsam, was Ihrem Autohaus hilft.</p>
+<div class="termin-kalender" id="kalender"></div>
+<p class="danke-klein">Der Kalender lädt nicht? Rufen Sie uns an: <a href="tel:+4966197423950">0661 97423950</a></p>
+</main>
+<footer class="danke-fuss"><a href="tel:+4966197423950">0661 97423950</a><a href="mailto:info@vetes-ai.de">info@vetes-ai.de</a><a href="https://www.vetes-ai.de/impressum.html">Impressum</a><a href="https://www.vetes-ai.de/datenschutz.html">Datenschutz</a></footer></div>
+<script>
+// Eine Datei, drei Adressen (siehe vercel.json). So zeigt die Statistik, woher ein Termin kommt:
+//   /autohaus-erstgespraech         Knopf "Beraten lassen" auf der Landingpage
+//   /autohaus-danke-erstgespraech   Knopf auf der Danke-Seite nach dem Quiz
+//   /autohaus-mail-erstgespraech    Knopf in der Auswertungs-Mail
+// Nach einer Buchung geht es auf die passende Seite mit "-gebucht" am Ende.
+const weg = (location.pathname.match(/^\/autohaus-(danke|mail)-/) || [])[1] || 'landingpage';
+if (weg !== 'landingpage') {
+  document.getElementById('titel').textContent = 'Ihr Analyse-Termin';
+  document.getElementById('text').textContent = 'Suchen Sie sich einen Termin aus. Wir gehen Ihre Anruf-Analyse gemeinsam durch.';
+}
+const kalender = document.createElement('iframe');
+kalender.title = 'Termin aussuchen'; kalender.scrolling = 'yes';
+kalender.src = 'https://api.leadconnectorhq.com/widget/booking/vXFzt3zoVGayr6dcCoHD?redirect=false&utm_source=autohaus&utm_medium=' + weg;
+document.getElementById('kalender').append(kalender);
+let gebucht = false;
+addEventListener('message', (ev) => {
+  if (gebucht || ev.origin !== 'https://api.leadconnectorhq.com' || !Array.isArray(ev.data) || ev.data[0] !== 'msgsndr-booking-complete') return;
+  gebucht = true;
+  setTimeout(() => location.assign(weg === 'landingpage' ? '/autohaus-gebucht' : '/autohaus-' + weg + '-gebucht'), 1200);
+});
+</script>
+<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

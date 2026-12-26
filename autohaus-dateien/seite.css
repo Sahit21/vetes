@@ -221,3 +221,6 @@ body:has(#quiz[open]){overflow:hidden}
 @container seite (max-width:340px){.danke .danke-cta{font-size:16px;gap:10px}}
 .danke-karte h2{margin:0 auto 14px;max-width:520px;font-weight:500;font-size:21px;line-height:28px;letter-spacing:-.01em;text-wrap:balance}
 @container seite (max-width:600px){.danke-karte h2{margin:8px 6px 16px;font-size:18px;line-height:25px}}
+/* Terminseite und Bestätigung */
+.termin{max-width:1040px}.termin-kalender{min-height:800px;margin-top:28px}.termin-kalender iframe{display:block;width:100%;min-height:760px;border:0}.termin .danke-klein a{color:inherit}.termin>.danke-cta{margin-top:32px}
+@container seite (max-width:600px){.termin-kalender{min-height:920px}.termin-kalender iframe{min-height:900px}}
