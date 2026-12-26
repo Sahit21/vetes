@@ -58,7 +58,7 @@ body:has(#quiz[open]){overflow:hidden}
 .kopf-logo img{height:38px;width:auto;display:block}
 .kopf-link{min-height:44px;display:flex;align-items:center;font-size:16px;font-weight:500;text-decoration:none}
 .kopf button{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#2a241e;color:#fcf9f2;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer}
-.kopf button:hover,button[data-quiz][style*="#2a241e"]:hover,.q-formular button:hover{background:#443a30!important}.q-danke a:hover{color:#fcf9f2;background:#443a30}
+.kopf button:hover,.q-formular button:hover{background:#443a30!important}.q-danke a:hover{color:#fcf9f2;background:#443a30}
 .kopf-platz{height:92px}
 @media (max-width:640px){.kopf{top:10px;width:calc(100% - 24px);height:60px;padding:0 7px 0 14px;gap:10px}.kopf-link{display:none}.kopf-logo{gap:8px;font-size:17px;letter-spacing:.14em}.kopf-logo img{height:32px}.kopf button{min-height:46px;padding:0 18px;font-size:15px}.kopf-platz{height:80px}}
 @media (max-width:359px){.kopf-logo span{display:none}}
@@ -139,3 +139,15 @@ body:has(#quiz[open]){overflow:hidden}
 @media (max-width:600px){#quiz .q-frage h2{font-size:26px;line-height:31px}.q-frage h2{min-height:62px}}
 #oben em{font-style:normal}
 #quiz h3{letter-spacing:-.012em}
+.knopf,.kopf button,.q-formular button,.news button,.q-danke a{position:relative;overflow:hidden;box-shadow:inset 0 -5px 0 #c99a45;transition:background .2s,box-shadow .15s}
+.knopf{font-family:Switzer,Arial,sans-serif;font-size:19px;font-weight:600;color:#fcf9f2;background:#2a241e;border:0;border-radius:14px;min-height:68px;padding:0 42px 5px;cursor:pointer;box-shadow:inset 0 -6px 0 #c99a45,0 16px 26px -16px rgba(42,30,12,.6)}
+.knopf:hover{background:#443a30;box-shadow:inset 0 -9px 0 #c99a45,0 16px 26px -16px rgba(42,30,12,.6)}
+.knopf:active{box-shadow:inset 0 -2px 0 #c99a45}
+.knopf:focus-visible,.kopf button:focus-visible,.q-formular button:focus-visible,.news button:focus-visible{outline:3px solid #8a6210;outline-offset:3px}
+.kopf button{box-shadow:inset 0 -4px 0 #c99a45;padding-bottom:3px}
+.q-formular button,.q-danke a{border-radius:12px;padding-bottom:5px}.news button{box-shadow:inset 0 -4px 0 #c99a45;padding-bottom:3px}
+.knopf::after{content:"";position:absolute;top:-20px;bottom:-20px;left:0;width:40px;background:linear-gradient(90deg,transparent,rgba(255,236,190,.55),transparent);transform:translateX(-90px) rotate(18deg);animation:lichtstreif 5s 1s infinite;pointer-events:none}
+.wackelt{animation:wackeln 5s 1s infinite}
+@keyframes lichtstreif{0%,42%{transform:translateX(-90px) rotate(18deg);animation-timing-function:ease-in-out}68%,100%{transform:translateX(320px) rotate(18deg)}}
+@keyframes wackeln{0%,70%,88%,100%{transform:rotate(0)}73%,79%,85%{transform:rotate(-1.6deg)}76%,82%{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){.wackelt,.knopf::after{animation:none}}
