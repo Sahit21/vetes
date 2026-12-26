@@ -47,7 +47,7 @@ body:has(#quiz[open]){overflow:hidden}
 .q-formular input{font:16px Switzer,Arial,sans-serif;height:46px;box-sizing:border-box;width:100%;padding:0 12px;border:1px solid #cfc4b0;border-radius:8px;background:#fdfbf7}
 .q-formular .q-falle{position:absolute;left:-9999px}
 .q-fehler{font-size:15px;line-height:22px;color:#a32219}.q-fehler:empty{display:none}
-.q-formular button,.q-danke a{font-size:17px;font-weight:600;color:#fcf9f2;background:#2a241e;border:0;border-radius:9px;min-height:56px;cursor:pointer}
+.q-formular button,.q-danke a{font-size:17px;font-weight:600;color:#fcf9f2;background:var(--braun);border:0;border-radius:9px;min-height:56px;cursor:pointer}
 .q-formular button:disabled{opacity:.6;cursor:wait}
 .q-hinweis{font-size:14px;line-height:20px;color:#6b6153}
 .q-danke{padding:12px 36px 40px;display:flex;flex-direction:column;gap:14px}
@@ -57,7 +57,7 @@ body:has(#quiz[open]){overflow:hidden}
 .kopf-logo{margin-right:auto;min-height:44px;display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Erode,Georgia,serif;font-weight:500;font-size:21px;letter-spacing:.18em;color:#1f1a15}
 .kopf-logo img{height:38px;width:auto;display:block}
 .kopf-link{min-height:44px;display:flex;align-items:center;font-size:16px;font-weight:500;text-decoration:none}
-.kopf button{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#2a241e;color:#fcf9f2;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer}
+.kopf button{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--braun);color:#fcf9f2;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer}
 .kopf-platz{height:92px}
 @media (max-width:640px){.kopf{top:10px;width:calc(100% - 24px);height:60px;padding:0 7px 0 14px;gap:10px}.kopf-link{display:none}.kopf-logo{gap:8px;font-size:17px;letter-spacing:.14em}.kopf-logo img{height:32px}.kopf button{min-height:46px;padding:0 18px;font-size:15px}.kopf-platz{height:80px}}
 @media (max-width:359px){.kopf-logo span{display:none}}
@@ -74,7 +74,7 @@ body:has(#quiz[open]){overflow:hidden}
 @media (prefers-reduced-motion:reduce){.logos-band{animation:none;width:auto}.logos-satz{flex:1;flex-wrap:wrap;gap:22px 40px;padding:0}.logos-satz[aria-hidden]{display:none}.logos-fenster{-webkit-mask:none;mask:none}}
 .verlust{position:relative}
 .frage-auch{margin:26px 0 0;font-family:Switzer,Arial,sans-serif;font-weight:600;font-size:clamp(44px,5.4cqw,76px);line-height:1.05;letter-spacing:-.028em;color:#a06f12}
-.verlust-kachel{position:relative;z-index:1;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:72px 48px 0;border-radius:32px;background:#2a241e;color:#fcf9f2;box-shadow:0 40px 70px -34px rgba(42,36,30,.6)}
+.verlust-kachel{position:relative;z-index:1;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;padding:72px 48px 0;border-radius:32px;background:var(--braun);color:#fcf9f2;box-shadow:0 40px 70px -34px rgba(42,36,30,.6)}
 .verlust-kachel .h-da{fill:#8d8171}.verlust-kachel .h-weg{fill:#e5564a}
 .verlust-kachel .frage-auch{color:#dcae5c}
 .verlust{--u:1px}
@@ -96,7 +96,7 @@ body:has(#quiz[open]){overflow:hidden}
 .news small{font-size:15px;font-weight:400;color:#6b6153}.news label b{color:#a32219}
 .news input{font:16px Switzer,Arial,sans-serif;height:50px;box-sizing:border-box;width:100%;padding:0 14px;border:1px solid #cfc4b0;border-radius:10px;background:#fff;color:#1f1a15}
 .news input::placeholder{color:#7c7264}
-.news button{height:50px;padding:0 26px;border:0;border-radius:10px;background:#2a241e;color:#fcf9f2;font-size:16.5px;font-weight:600;cursor:pointer}
+.news button{height:50px;padding:0 26px;border:0;border-radius:10px;background:var(--braun);color:#fcf9f2;font-size:16.5px;font-weight:600;cursor:pointer}
 .news button:disabled{opacity:.6;cursor:wait}
 .news .news-falle{position:absolute;left:-9999px}
 .news .news-meldung{font-size:15.5px;line-height:23px;color:#a32219}.news .news-meldung.ok{color:#2c6b3f}.news .news-meldung:empty{display:none}
@@ -111,7 +111,7 @@ body:has(#quiz[open]){overflow:hidden}
 .anrufe button{display:flex;align-items:center;gap:11px;min-height:48px;padding:0 14px;border:1px solid #ded4c1;border-radius:10px;background:#fbf7ef;color:#1f1a15;font-size:16px;font-weight:500;text-align:left;cursor:pointer}
 .anrufe button::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;border:2px solid #b98b2c;box-sizing:border-box}
 .anrufe button:hover{border-color:#b98b2c}.anrufe button[aria-pressed=true]{background:#eedbb5;border-color:#b98b2c;font-weight:600}.anrufe button[aria-pressed=true]::before{background:#8a6210;border-color:#8a6210}
-.sys-m{box-sizing:border-box;min-height:492px;display:flex;flex-direction:column;padding:26px 28px 20px;border-radius:20px;background:#2a241e;color:#fcf9f2;box-shadow:0 40px 70px -34px rgba(42,36,30,.7)}
+.sys-m{box-sizing:border-box;min-height:492px;display:flex;flex-direction:column;padding:26px 28px 20px;border-radius:20px;background:var(--braun);color:#fcf9f2;box-shadow:0 40px 70px -34px rgba(42,36,30,.7)}
 .m-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(201,154,69,.3)}.sys-m h3{font-size:27px;line-height:33px}
 .m-status{display:flex;align-items:center;gap:9px;font-size:14.5px;color:#d9ccb6;font-variant-numeric:tabular-nums;white-space:nowrap}
 .m-wellen{display:none;align-items:center;gap:3px;height:18px}.m-wellen i{width:3px;height:6px;border-radius:2px;background:#dcae5c}.spricht .m-wellen{display:flex}
@@ -139,17 +139,17 @@ body:has(#quiz[open]){overflow:hidden}
 #oben em{font-style:normal}
 #quiz h3{letter-spacing:-.012em}
 /* Buttons: Farbe nur hier aendern */
-:root{--k-farbe:#47250f;--k-hover:#5c3317;--k-text:#fff;--k-pfeil:#f2c56d;--k-schein:rgba(71,37,15,.5)}
+:root{--braun:#4d2b16;--k-farbe:var(--braun);--k-hover:#613a20;--k-text:#fff;--k-pfeil:#f2c56d;--k-schein:rgba(77,43,22,.5)}
 .knopf,.kopf button,.q-formular button,.news button,.q-danke a{background:var(--k-farbe);color:var(--k-text);border-radius:999px;transition:background .2s,transform .18s,box-shadow .18s}
 .knopf{display:inline-flex;align-items:center;justify-content:center;gap:14px;font-family:Switzer,Arial,sans-serif;font-size:19px;font-weight:600;border:0;min-height:66px;padding:0 36px 0 40px;cursor:pointer;box-shadow:0 12px 26px -8px var(--k-schein)}
 .knopf::after{content:"";width:22px;height:22px;flex:none;background:var(--k-pfeil);-webkit-mask:var(--pfeil) center/contain no-repeat;mask:var(--pfeil) center/contain no-repeat;transition:transform .18s;--pfeil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7'/%3E%3C/svg%3E")}
 .knopf:hover,.kopf button:hover,.q-formular button:hover,.news button:hover,.q-danke a:hover{background:var(--k-hover)!important;color:var(--k-text)}
 .knopf:hover{transform:translateY(-2px);box-shadow:0 18px 32px -8px var(--k-schein)}.knopf:hover::after{transform:translateX(5px)}
 .knopf:active{transform:translateY(1px) scale(.985)}
-.knopf:focus-visible,.kopf button:focus-visible,.q-formular button:focus-visible,.news button:focus-visible{outline:3px solid #47250f;outline-offset:3px}
+.knopf:focus-visible,.kopf button:focus-visible,.q-formular button:focus-visible,.news button:focus-visible{outline:3px solid #8a6210;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.knopf,.knopf::after{transition:none}}
-.verlust-kachel{background:#47250f}
-.verlust-kachel .h-da{fill:#7f5b40}.verlust-kachel .h-weg{fill:#ff5f49}
+.verlust-kachel{background:var(--braun)}
+.verlust-kachel .h-da{fill:#866349}.verlust-kachel .h-weg{fill:#ff5f49}
 .verlust-kachel .frage-auch{color:#f2c56d}
 .knopf{white-space:nowrap}@media (max-width:359px){.knopf{padding:0 26px 0 30px;gap:12px}}
 .knopf,.kopf button,.q-formular button,.news button,.q-danke a{font-weight:500}
