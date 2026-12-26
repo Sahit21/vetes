@@ -181,3 +181,6 @@ body:has(#quiz[open]){overflow:hidden}
 .ende a:focus-visible,.ende button:focus-visible{outline:3px solid #f2c56d;outline-offset:3px;border-radius:6px}.ende .knopf:focus-visible{border-radius:999px}
 @container seite (max-width:900px){.ende-links{grid-template-columns:repeat(3,auto);justify-content:space-between;padding:40px 32px 36px}.ende-logo{grid-column:1/-1}.ende-unten{padding:14px 32px 18px}}
 @container seite (max-width:600px){.ende{padding:12px}.ende-kachel{border-radius:26px}.ende-oben{padding:60px 20px 56px}.ende-links{grid-template-columns:1fr 1fr;padding:34px 20px 30px;gap:28px 12px}.ende nav a,.ende nav button{font-size:15.5px}.ende nav:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:12px}.ende nav:last-child h3{grid-column:1/-1}.ende-unten{padding:12px 20px 16px;font-size:14px}}
+/* Kachel laeuft unten aus dem Bild */
+.ende{padding-bottom:0}.ende-kachel{border-bottom-left-radius:0;border-bottom-right-radius:0}.ende-unten{padding-bottom:max(40px,env(safe-area-inset-bottom))}
+@container seite (max-width:600px){.ende{padding-bottom:0}.ende-kachel{border-radius:26px 26px 0 0}.ende-unten{padding-bottom:max(30px,env(safe-area-inset-bottom))}}
