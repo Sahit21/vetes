@@ -152,3 +152,7 @@ body:has(#quiz[open]){overflow:hidden}
 .verlust-kachel .h-da{fill:#7f5b40}.verlust-kachel .h-weg{fill:#ff5f49}
 .verlust-kachel .frage-auch{color:#f2c56d}
 .knopf{white-space:nowrap}@media (max-width:359px){.knopf{padding:0 26px 0 30px;gap:12px}}
+.knopf,.kopf button,.q-formular button,.news button,.q-danke a{font-weight:500}
+.knopf{animation:wackeln 4.5s 1.5s infinite}.knopf:hover,.knopf:focus-visible{animation:none}
+@keyframes wackeln{0%,72%,90%,100%{rotate:0deg}75%,81%,87%{rotate:-1.8deg}78%,84%{rotate:1.8deg}}
+@media (prefers-reduced-motion:reduce){.knopf{animation:none}}
