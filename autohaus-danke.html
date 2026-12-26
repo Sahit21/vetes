@@ -11,16 +11,16 @@
 </head>
 <body style="margin:0">
 <div class="danke">
-<div class="danke-balken" role="status"><p><strong>Fast geschafft.</strong> Ihre Analyse kommt gleich per Mail.</p><div class="danke-fortschritt" aria-hidden="true"><span></span></div><p class="danke-probe" id="probe" hidden>Vorschau: Es wurde nichts verschickt.</p></div>
+<div class="danke-balken" role="status"><p><strong>Fast geschafft.</strong> Es fehlt nur noch Ihr Termin.</p><div class="danke-fortschritt" aria-hidden="true"><span></span></div><p class="danke-probe" id="probe" hidden>Vorschau: Es wurde nichts verschickt.</p></div>
 <main class="danke-innen">
 <a class="danke-logo" href="/autohaus" aria-label="VETES, zurück zur Autohaus-Seite"><img src="/autohaus-dateien/logo-vetes.webp" alt="" height="38"><span>VETES</span></a>
-<h1>So geht in Ihrem Autohaus kein Anruf mehr verloren</h1>
-<p><span id="danke-name">Danke für Ihre Antworten.</span> Schauen Sie sich dieses kurze Video an, bis Ihre Analyse da ist.</p>
+<h1><span id="danke-titel">Danke.</span> <span>Ihre Analyse ist unterwegs.</span></h1>
+<p>Sie kommt gleich per Mail. Schauen Sie sich bis dahin dieses kurze Video an.</p>
 <div class="danke-karte">
 <!-- Video: Inhalt dieses Kastens durch <video> oder <iframe> ersetzen -->
 <div class="danke-video">Video folgt</div>
-<a class="knopf danke-cta" href="/erstgespraech">Termin vereinbaren</a>
-<p class="danke-klein">30 Minuten, kostenlos und unverbindlich</p>
+<a class="knopf danke-cta" href="/erstgespraech">Analyse-Termin vereinbaren</a>
+<p class="danke-klein">Kostenlos, 30 Minuten</p>
 <p class="danke-klein"><span aria-hidden="true" class="danke-sterne">★★★★★</span> 5,0 auf Trustpilot</p>
 </div></main>
 <section class="danke-logos"><div class="logos">
@@ -34,7 +34,7 @@
 <footer class="danke-fuss"><a href="tel:+4966197423950">0661 97423950</a><a href="mailto:info@vetes-ai.de">info@vetes-ai.de</a><a href="https://www.vetes-ai.de/impressum.html">Impressum</a><a href="https://www.vetes-ai.de/datenschutz.html">Datenschutz</a></footer></div>
 <script>
 try { const d = JSON.parse(sessionStorage.getItem('vetes-danke') || '{}');
-  if (d.name) document.getElementById('danke-name').textContent = 'Danke, ' + d.name + '.';
+  if (d.name) document.getElementById('danke-titel').textContent = 'Danke, ' + d.name + '.';
   document.getElementById('probe').hidden = !d.vorschau; } catch { /* Standardtext bleibt */ }
 window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
