@@ -16,20 +16,14 @@ const FRAGEN = [
   ['anrufe_pro_tag', 'Wie viele Anrufe bekommt Ihr Autohaus am Tag?', ['0 bis 50', '50 bis 200', '200 bis 500', 'Über 500']],
   ['anliegen', 'Worum geht es bei den meisten Anrufen?', ['Werkstatt und Service', 'Verkauf und Probefahrten', 'Teile und Zubehör', 'Allgemeine Fragen']],
   ['verpasst', 'Wie viele Anrufe verpassen Sie?', ['Wenige, etwa 1 von 10', 'Einige, etwa 2 von 10', 'Viele, 3 von 10 oder mehr', 'Weiß ich nicht']],
-  ['wert', '', []]                    // Text und Antworten kommen aus WERTE, passend zum Anliegen
+  ['kundenwert', 'Was ist ein Kunde bei Ihnen im Schnitt wert?', ['Bis 250 €', '250 bis 500 €', '500 bis 1.000 €', 'Über 1.000 €']]
 ];
 // Annahmen für die Schätzung, je Antwort. Sie stehen auch in der Auswertungs-Mail.
 const TAG = [25, 125, 350, 500];      // Anrufe pro Tag
 const ANTEIL = [10, 20, 30, 20];      // verpasste Anrufe in Prozent, passend zu "2 von 10" auf der Landingpage
-const WERKSTATT = { frage: 'Was ist ein Werkstattauftrag im Schnitt wert?', antworten: ['Bis 250 €', '250 bis 500 €', '500 bis 1.000 €', 'Über 1.000 €'], euro: [150, 375, 750, 1000], je: 20, wort: 'Umsatz' };
-const WERTE = [                       // je: von so vielen verpassten Anrufen wäre einer ein Auftrag gewesen
-  WERKSTATT,
-  { frage: 'Was verdienen Sie im Schnitt an einem verkauften Auto?', antworten: ['Bis 1.000 €', '1.000 bis 2.000 €', '2.000 bis 3.000 €', 'Über 3.000 €'], euro: [750, 1500, 2500, 3000], je: 100, wort: 'Ertrag' },
-  { frage: 'Was ist ein Teileverkauf im Schnitt wert?', antworten: ['Bis 50 €', '50 bis 150 €', '150 bis 300 €', 'Über 300 €'], euro: [30, 100, 225, 300], je: 20, wort: 'Umsatz' },
-  WERKSTATT
-];
+const WERT = [150, 375, 750, 1000];   // Euro je Kunde
+const KUNDE = 20;                     // nur jeder zwanzigste verpasste Anruf wäre ein Kunde gewesen
 const DECKEL = 1000000;               // darüber steht in der Mail nur "mehr als 1 Million €"
-const fragen = () => FRAGEN.map((f) => { const w = WERTE[antworten[1]] || WERKSTATT; return f[0] === 'wert' ? [f[0], w.frage, w.antworten] : f; });
 
 const dialog = document.getElementById('quiz');
 const inhalt = document.getElementById('quiz-inhalt');
@@ -42,9 +36,9 @@ function melden(name) {               // Zählt nur, wenn Pixel oder Tag Manager
 }
 
 function rechnen(a) {
-  const n = TAG[a[0]], w = WERTE[a[1]], q = ANTEIL[a[2]], euro = w.euro[a[3]], anrufe = n * 22, monat = Math.round(anrufe * q / 100), jahr = monat * 12;
-  const auftraege = Math.round(jahr / w.je), umsatz = Math.round(jahr / w.je * euro / 1000) * 1000;
-  return { anrufe_tag: n, anteil: q, wert: euro, wort: w.wort, auftrag_je_anrufe: w.je, anrufe_monat: anrufe, monat, jahr, auftraege_jahr: auftraege, umsatz_jahr: umsatz, umsatz_text: umsatz > DECKEL ? 'mehr als 1 Million €' : `${umsatz.toLocaleString('de-DE')} €` };
+  const n = TAG[a[0]], q = ANTEIL[a[2]], w = WERT[a[3]], anrufe = n * 22, monat = Math.round(anrufe * q / 100), jahr = monat * 12;
+  const umsatz = Math.round(jahr / KUNDE * w / 1000) * 1000;
+  return { anrufe_tag: n, anteil: q, kundenwert: w, kunde_je_anrufe: KUNDE, anrufe_monat: anrufe, monat, jahr, kunden_jahr: Math.round(jahr / KUNDE), umsatz_jahr: umsatz, umsatz_text: umsatz > DECKEL ? 'mehr als 1 Million €' : `${umsatz.toLocaleString('de-DE')} €` };
 }
 
 const PFEIL = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="pfeil" d="M4 12h16M13 5l7 7-7 7"/><path class="haken" d="M4 12.5l5.500 5.500L20 6.500"/></svg>';
@@ -58,7 +52,7 @@ function zeigen(html, oben) {
 }
 
 function frage() {
-  const [, text, optionen] = fragen()[schritt];
+  const [, text, optionen] = FRAGEN[schritt];
   zeigen(`<div class="q-frage"><h2>${text}</h2>
 <div class="q-optionen">${optionen.map((o, i) => `<button type="button" data-antwort="${i}"${antworten[schritt] === i ? ' class="gewaehlt"' : ''}>${o}${PFEIL}</button>`).join('')}</div>
 <div class="q-fuss">${schritt ? '<button type="button" data-zurueck>Zurück</button>' : '<span>Dauert etwa eine Minute</span>'}</div></div>`);
@@ -67,7 +61,7 @@ function frage() {
 let warten = 0;
 function auswerten() {                // Kreis läuft einmal voll, dann kommt das Formular
   zeigen(`<div class="q-warten"><div class="q-kreis"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="74"/><circle class="lauf" cx="80" cy="80" r="74" pathLength="100"/></svg><span aria-hidden="true">0</span></div><h2>Ihre Analyse wird erstellt</h2><p></p></div>`, 'Einen Moment');
-  const texte = ['Anrufe werden hochgerechnet', 'Auftragswert wird berechnet', 'Übersicht wird zusammengestellt'];
+  const texte = ['Anrufe werden hochgerechnet', 'Kundenwert wird berechnet', 'Übersicht wird zusammengestellt'];
   const dauer = matchMedia('(prefers-reduced-motion: reduce)').matches ? 700 : 3400, start = performance.now();
   const lauf = inhalt.querySelector('.lauf'), zahl = inhalt.querySelector('.q-kreis span'), p = inhalt.querySelector('.q-warten p');
   cancelAnimationFrame(warten);
@@ -114,7 +108,7 @@ async function senden(form) {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(15000),
       body: JSON.stringify({
         name: feld('name'), email: feld('email'), telefon: feld('telefon'),
-        antworten: Object.fromEntries(fragen().map(([k, , o], i) => [k, o[antworten[i]]])), schaetzung: rechnen(antworten),
+        antworten: Object.fromEntries(FRAGEN.map(([k, , o], i) => [k, o[antworten[i]]])), schaetzung: rechnen(antworten),
         quelle: 'autohaus-landingpage', seite: location.pathname, zeitpunkt: new Date().toISOString()
       })
     });
