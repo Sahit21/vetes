@@ -140,5 +140,5 @@ body:has(#quiz[open]){overflow:hidden}
 .buehne p{margin:0 0 20px;font-size:16px;line-height:22px;font-weight:600;color:#7d5f1f}
 .buehne::before{content:"";position:absolute;z-index:-1;left:50%;transform:translateX(-50%);width:min(1500px,100cqw - 48px);top:-300px;bottom:-9cqw;border-radius:0 0 40px 40px;background:#f1dfba}
 @container seite (max-width:600px){.buehne::before{width:calc(100cqw - 24px);bottom:-16cqw;border-radius:0 0 28px 28px}}
-@container seite (max-width:600px){.buehne::before{width:100cqw}}
+@container seite (max-width:1000px){.buehne::before{width:100cqw}}
 @media (max-width:600px){#quiz .q-frage h2{font-size:26px;line-height:31px}.q-frage h2{min-height:62px}}
