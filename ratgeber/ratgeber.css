@@ -41,3 +41,19 @@
 .rg-ganz{white-space:nowrap}.rg-karte .rg-ganz{font:inherit;color:inherit}.rg-krume{align-items:center}
 .ende a.knopf,.ende a.knopf:hover{color:#1f1a15}
 @media (max-width:349px){.rg h1{font-size:31px;line-height:36px}.rg-karte b{font-size:25px;line-height:31px}.rg-text h2{font-size:25px;line-height:31px;overflow-wrap:break-word}.rg-tabelle td{font-size:16px}}
+/* Vergleiche */
+.rg-text .rg-einl{margin-top:24px;font-size:22px;line-height:34px;color:#4a443c}
+.rg-duell th:first-child{width:24%}.rg-duell th:nth-child(2){width:38%}.rg-duell td{vertical-align:top}.rg-duell tbody th{vertical-align:top}
+.rg-duell thead th{font-size:19px;font-weight:600;color:#1f1a15}.rg-duell thead th:nth-child(2){background:var(--braun);color:#fcf9f2}.rg-duell td:nth-child(2){background:#f8f5f1}
+.rg-wir{border-color:var(--braun)!important;border-width:2px!important}
+.rg-mehr{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}.rg-mehr a{padding:12px 20px;border:1px solid #e3ddd4;border-radius:999px;font-size:17px;line-height:24px;text-decoration:none}.rg-mehr a:hover{border-color:#a06f12}
+.vg-karten{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vg-karte{display:flex;flex-direction:column;padding:32px 30px 34px;border:1px solid #e3ddd4;border-radius:22px;text-decoration:none;color:#1f1a15}.vg-karte:hover{border-color:#a06f12;color:#1f1a15}
+.vg-karte b{font-size:26px;line-height:33px;font-weight:600;letter-spacing:-.018em;text-wrap:balance}.vg-karte span{margin:10px 0 24px;font-size:17px;line-height:26px;color:#4a443c}
+.vg-karte .rg-lesen{margin:auto 0 0;font-weight:600;color:#1f1a15;text-decoration:underline;text-underline-offset:5px}
+.vg-h2{margin:96px 0 0;font-size:40px;line-height:47px;font-weight:600;letter-spacing:-.022em}.vg-alle th:first-child{width:17%}.vg-alle td,.vg-alle tbody th{vertical-align:top}.vg-alle .vg-wir{background:var(--braun);color:#fcf9f2}
+.vg-klein{margin:20px 0 0;max-width:820px;font-size:15px;line-height:24px;color:#6a6259}
+@media (max-width:1000px){.vg-karten{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.vg-karten{grid-template-columns:1fr;gap:14px;margin-top:36px}.vg-karte{padding:24px 22px 26px}.vg-karte b{font-size:23px;line-height:30px}.vg-h2{margin-top:64px;font-size:29px;line-height:35px}
+.rg-text .rg-einl{font-size:19px;line-height:30px}.rg-duell td,.vg-alle td{display:block;padding:8px 0}.rg-duell td::before,.vg-alle td::before{display:block;font-size:15px;line-height:22px}.rg-duell td:nth-child(2){background:none}.rg-duell th:first-child,.vg-alle th:first-child{width:auto}.vg-alle .vg-wir td::before{color:#dcc7b5}}
+@media (max-width:760px){.rg-liste h1{font-size:35px;line-height:40px}}@media (max-width:349px){.rg-liste h1{font-size:27px;line-height:33px}}
