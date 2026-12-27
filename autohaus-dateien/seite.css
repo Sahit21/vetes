@@ -251,3 +251,6 @@ body:has(#quiz[open]){overflow:hidden}
 
 @media (max-width:480px){.knopf{font-size:17px;padding:0 20px 0 23px;gap:10px}}
 @media (max-width:349px){.knopf{font-size:15.5px;padding:0 15px 0 18px;gap:8px}.kopf button{font-size:14px;padding:0 14px}}
+
+.verlust .genau{margin-bottom:22px}.genau span{white-space:nowrap}
+@container seite (max-width:1000px){.verlust .genau{margin-bottom:12px}.genau span{font-size:.8em}}
