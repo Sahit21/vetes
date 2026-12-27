@@ -249,4 +249,5 @@ body:has(#quiz[open]){overflow:hidden}
 .wandel tbody tr>:nth-child(3),.wandel tbody tr:last-child>:nth-child(3){border-radius:0;padding-bottom:20px}
 .wandel td::before{content:attr(data-t);display:block;margin-bottom:2px;font-size:15px;line-height:21px;font-weight:600;color:#6b6153}.wandel td:nth-child(3)::before{color:#f2c56d}}
 
-@media (max-width:389px){.knopf{font-size:17px;padding:0 22px 0 26px;gap:10px}}
+@media (max-width:480px){.knopf{font-size:17px;padding:0 20px 0 23px;gap:10px}}
+@media (max-width:349px){.knopf{font-size:15.5px;padding:0 15px 0 18px;gap:8px}.kopf button{font-size:14px;padding:0 14px}}

@@ -13,7 +13,7 @@
 <div class="danke">
 <main class="danke-innen termin">
 <a class="danke-logo" href="/autohaus" aria-label="VETES, zurück zur Autohaus-Seite"><img src="/autohaus-dateien/logo-vetes.webp" alt="" height="38"><span>VETES</span></a>
-<h1 id="titel">Ihr Analysetermin</h1>
+<h1 id="titel">Ihr Analysegespräch</h1>
 <p id="text">Suchen Sie sich einen Termin aus. Wir schauen gemeinsam, was Ihrem Autohaus hilft.</p>
 <div class="termin-kalender" id="kalender"></div>
 <p class="danke-klein">Der Kalender lädt nicht? Rufen Sie uns an: <a href="tel:+4966197423950">0661 97423950</a></p>
@@ -27,7 +27,7 @@
 // Nach einer Buchung geht es auf die passende Seite mit "-gebucht" am Ende.
 const weg = (location.pathname.match(/^\/autohaus-(danke|mail)-/) || [])[1] || 'landingpage';
 if (weg !== 'landingpage') {
-  document.getElementById('titel').textContent = 'Ihr Analysetermin';
+  document.getElementById('titel').textContent = 'Ihr Analysegespräch';
   document.getElementById('text').textContent = 'Suchen Sie sich einen Termin aus. Wir gehen Ihre Anruf-Analyse gemeinsam durch.';
 }
 const kalender = document.createElement('iframe');
