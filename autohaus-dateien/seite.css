@@ -60,7 +60,7 @@ body:has(#quiz[open]){overflow:hidden}
 .kopf button{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--braun);color:#fcf9f2;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer}
 .kopf-platz{height:92px}
 @media (max-width:640px){.kopf{top:10px;width:calc(100% - 24px);height:60px;padding:0 7px 0 14px;gap:10px}.kopf-link{display:none}.kopf-logo{gap:8px;font-size:17px;letter-spacing:.14em}.kopf-logo img{height:32px}.kopf button{min-height:46px;padding:0 18px;font-size:15px}.kopf-platz{height:80px}}
-@media (max-width:359px){.kopf-logo span{display:none}}
+@media (max-width:379px){.kopf-logo span{display:none}}
 @media (min-width:480px){button.nur-schmal>img{clip-path:inset(calc(100% - 330px) -60px -60px -60px)}}
 .logos{max-width:1192px;margin:0 auto;display:flex;align-items:center;gap:20px 48px}
 .logos p{flex:none;margin:0;font-size:16px;line-height:24px;color:#4a443c}
@@ -248,3 +248,5 @@ body:has(#quiz[open]){overflow:hidden}
 .wandel tbody td:nth-child(2){padding-top:12px}
 .wandel tbody tr>:nth-child(3),.wandel tbody tr:last-child>:nth-child(3){border-radius:0;padding-bottom:20px}
 .wandel td::before{content:attr(data-t);display:block;margin-bottom:2px;font-size:15px;line-height:21px;font-weight:600;color:#6b6153}.wandel td:nth-child(3)::before{color:#f2c56d}}
+
+@media (max-width:389px){.knopf{font-size:17px;padding:0 22px 0 26px;gap:10px}}

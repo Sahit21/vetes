@@ -1,5 +1,9 @@
 /* VETES Autohaus-Seite: Quiz-Pop-up, Formular, Video. Kein Framework nötig. */
 const CONFIG = {
+  // false = alle Analyse-Knöpfe führen direkt zum Kalender (terminUrl). true = sie öffnen wieder das Quiz mit Mail und Danke-Seite.
+  // Beim Wiedereinschalten auch die Knopftexte in autohaus.html anpassen.
+  quizAn: false,
+  terminUrl: '/autohaus-erstgespraech',
   // Webhook, der das Formular annimmt (POST, JSON). Leer = Formular zeigt statt "Danke" einen Hinweis mit Telefonnummer.
   formularUrl: 'https://n8n.ssahit.de/webhook/autohaus-analyse',
   // Webhook für die Newsletter-Anmeldung (POST, JSON). Leer = Hinweis mit E-Mail-Adresse. Der Workflow speichert nur, er verschickt noch keine Mail.
@@ -121,7 +125,9 @@ async function senden(form) {
 }
 
 document.addEventListener('click', (ev) => {
-  if (ev.target.closest('[data-quiz]')) { antworten = []; schritt = 0; dialog.showModal(); frage(); melden('QuizGestartet'); }
+  if (!ev.target.closest('[data-quiz]')) return;
+  if (!CONFIG.quizAn) { melden('TerminGeklickt'); location.assign(CONFIG.terminUrl); return; }
+  { antworten = []; schritt = 0; dialog.showModal(); frage(); melden('QuizGestartet'); }
 });
 dialog.addEventListener('click', (ev) => {
   const wahl = ev.target.closest('[data-antwort]');

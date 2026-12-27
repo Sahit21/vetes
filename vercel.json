@@ -1,5 +1,12 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/autohaus",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/leitfaden/dateien/(.*)\\.json",
