@@ -67,3 +67,7 @@
 .vg-graph .vg-einmal{border:2px solid var(--braun);display:flex;flex-direction:column;justify-content:center}.rg-text .vg-einmal p{margin:12px 0 0;font-size:21px;line-height:32px}
 @media (max-width:760px){.rg .vg-vor{margin-top:56px;padding:30px 24px 12px}.rg .vg-vor h2{font-size:28px;line-height:34px}.vg-vor p{font-size:18px;line-height:28px}.vg-vor dl div{grid-template-columns:1fr;gap:4px;padding:18px 0}.vg-graph{grid-template-columns:1fr}.vg-graph>div{padding:22px 18px}.rg-text .vg-abo li{height:250px}.vg-abo b{font-size:16px}.vg-abo ol{gap:10px}}
 @media (max-width:349px){.vg-abo b{font-size:14px}.vg-abo span{font-size:13px}}
+.rg-karte+.rg-karte{margin-top:22px}
+.rg-ohnebild{grid-template-columns:1fr}.rg-ohnebild .rg-karte-text{padding-right:48px}
+.rg-anrufe td,.rg-anrufe tbody th{vertical-align:top}
+@media (max-width:760px){.rg-ohnebild .rg-karte-text{padding-right:24px}.rg-anrufe td{display:block;padding:8px 0;text-align:left}.rg-anrufe td::before{display:block;font-size:15px;line-height:22px}}
