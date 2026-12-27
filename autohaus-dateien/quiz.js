@@ -6,8 +6,8 @@ const CONFIG = {
   terminUrl: '/autohaus-erstgespraech',
   // Webhook, der das Formular annimmt (POST, JSON). Leer = Formular zeigt statt "Danke" einen Hinweis mit Telefonnummer.
   formularUrl: 'https://n8n.ssahit.de/webhook/autohaus-analyse',
-  // Webhook für die Newsletter-Anmeldung (POST, JSON). Leer = Hinweis mit E-Mail-Adresse. Der Workflow speichert nur, er verschickt noch keine Mail.
-  newsletterUrl: 'https://n8n.ssahit.de/webhook/autohaus-newsletter',
+  // Webhook für die Newsletter-Anmeldung (POST, JSON). Leer = Hinweis mit E-Mail-Adresse. Der Workflow speichert den Eintrag und schickt eine Info-Mail an info@vetes-ai.de.
+  newsletterUrl: 'https://n8n.ssahit.de/webhook/vetes-newsletter',
   // Verkaufsvideo: .mp4-Pfad oder Einbett-Link (YouTube-nocookie, Vimeo). Leer = nur Standbild ohne Abspielknopf.
   videoUrl: '',
   // Seite nach dem Absenden: Video und Kalender
