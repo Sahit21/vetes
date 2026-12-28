@@ -22,13 +22,15 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/autohaus-dateien/switzer-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/autohaus-dateien/seite.css">
+<script src="/autohaus-dateien/menue.js" defer></script>
 </head>
 <body>
 <div>
 <header class="kopf">
 <a class="kopf-logo" href="#oben" aria-label="VETES, zum Seitenanfang"><img src="/autohaus-dateien/logo-vetes.webp" alt="" height="38"><span>VETES</span></a>
-<a class="kopf-link" href="/autohaus-erstgespraech">Beraten lassen</a>
+<nav class="kopf-nav" aria-label="Hauptmenü"><a class="kopf-link" href="#ergebnisse">Ergebnisse</a><a class="kopf-link" href="#ablauf">Ablauf</a><a class="kopf-link" href="/vergleiche">Vergleiche</a><a class="kopf-link" href="/ratgeber">Ratgeber</a></nav>
 <button type="button" data-quiz>Analysegespräch vereinbaren</button>
+<details class="kopf-mehr"><summary aria-label="Menü"><i></i><i></i><i></i></summary><nav aria-label="Hauptmenü"><a href="#ergebnisse">Ergebnisse</a><a href="#ablauf">Ablauf</a><a href="/vergleiche">Vergleiche</a><a href="/ratgeber">Ratgeber</a></nav></details>
 </header>
 <div id="oben" style="font-family: Switzer, Arial, sans-serif; color: #1f1a15; background: #ffffff; container: seite / inline-size; overflow: hidden; position: relative">
 <div class="kopf-platz"></div>
@@ -65,7 +67,7 @@
 <h2 class="genau"><span>Nach dem Analysegespräch</span> <em>kennen Sie die Zahl.</em></h2>
 <button type="button" data-quiz class="knopf" style="margin-top: 44px">Analysegespräch vereinbaren</button>
 
-</div></div></section><section style="background: #ffffff; color: #1f1a15; padding: 100px 24px"><div style="max-width: 1192px; margin: 0 auto"><div style="text-align: center"><h2 style="font-family: Switzer, Arial, sans-serif; font-weight: 600; margin: 0; font-size: clamp(31px, 3.45cqw, 50px); line-height: 1.08; letter-spacing: -.022em; text-wrap: balance">Unsere Kunden verpassen keine Anrufe.</h2></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; margin-top: 48px">
+</div></div></section><section id="ergebnisse" style="background: #ffffff; color: #1f1a15; padding: 100px 24px"><div style="max-width: 1192px; margin: 0 auto"><div style="text-align: center"><h2 style="font-family: Switzer, Arial, sans-serif; font-weight: 600; margin: 0; font-size: clamp(31px, 3.45cqw, 50px); line-height: 1.08; letter-spacing: -.022em; text-wrap: balance">Unsere Kunden verpassen keine Anrufe.</h2></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px; margin-top: 48px">
 <article style="border: 1px solid #e6dcc9; border-radius: 20px; padding: 34px 34px 32px; background: linear-gradient(180deg, #ffffff 40%, #fbf4e4 100%); display: flex; flex-direction: column">
 <img loading="lazy" src="/autohaus-dateien/logo-simon.png" alt="Simon Autohaus" style="height: 52px; width: auto; align-self: flex-start"><div style="display: flex; align-items: baseline; gap: 16px; white-space: nowrap; margin-top: 34px; font-family: Switzer, Arial, sans-serif; font-weight: 600; letter-spacing: -.03em; line-height: 1"><span style="font-size: clamp(38px, 3.5cqw, 50px); color: #8f8371; text-decoration: line-through; text-decoration-thickness: 3px">10&nbsp;%</span><span style="font-size: clamp(66px, 6.1cqw, 88px); color: #a06f12">0&nbsp;%</span></div>
 <p style="margin: 8px 0 0; font-size: 18px; line-height: 26px; font-weight: 600">verpasste Anrufe</p><p style="margin: 14px 0 26px; font-size: 17.5px; line-height: 27px; color: #4a443c">Früher gingen Anrufe nach Feierabend ins Leere. Heute wird jeder angenommen und an den richtigen Ansprechpartner weitergeleitet.</p>
@@ -84,7 +86,7 @@
 <tr role="row"><th role="rowheader" scope="row">Krankmeldung</th><td role="cell" data-t="Vorher">Ein Kollege springt am Telefon ein. Seine eigene Arbeit bleibt liegen.</td><td role="cell" data-t="Nachher">Das Telefon bleibt besetzt. Jeder kann seine eigene Arbeit machen.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Serviceberater</th><td role="cell" data-t="Vorher">Das Telefon reißt ihn aus dem Gespräch. Er erklärt jedem Anrufer alles selbst.</td><td role="cell" data-t="Nachher">Der Assistent klärt das Anliegen vorab. Der Berater weiß, wer anruft und warum.</td></tr>
 <tr role="row"><th role="rowheader" scope="row">Nach Feierabend</th><td role="cell" data-t="Vorher">Niemand geht ran. Der Kunde versucht es beim nächsten Autohaus.</td><td role="cell" data-t="Nachher">Der KI-Assistent nimmt ab. Morgens liegt die Zusammenfassung im Postfach.</td></tr></tbody></table></div><div style="text-align: center"><button type="button" data-quiz class="knopf" style="margin-top: 44px">Analysegespräch vereinbaren</button></div></div></section>
-<section style="background: #ffffff; color: #1f1a15; padding: 100px 24px"><div style="max-width: 1192px; margin: 0 auto"><div style="text-align: center; display: flex; flex-direction: column; align-items: center"><h2 style="font-family: Switzer, Arial, sans-serif; font-weight: 600; margin: 0; font-size: clamp(31px, 3.45cqw, 50px); line-height: 1.08; letter-spacing: -.022em; text-wrap: balance; max-width: 900px">So läuft es bei unseren Kunden ab.</h2>
+<section id="ablauf" style="background: #ffffff; color: #1f1a15; padding: 100px 24px"><div style="max-width: 1192px; margin: 0 auto"><div style="text-align: center; display: flex; flex-direction: column; align-items: center"><h2 style="font-family: Switzer, Arial, sans-serif; font-weight: 600; margin: 0; font-size: clamp(31px, 3.45cqw, 50px); line-height: 1.08; letter-spacing: -.022em; text-wrap: balance; max-width: 900px">So läuft es bei unseren Kunden ab.</h2>
 <p style="margin: 20px 0 0; font-size: 19px; line-height: 30px; color: #4a443c; max-width: 660px">Das Telefon klingelt, der KI-Telefonassistent nimmt ab, und das Anliegen landet beim richtigen Mitarbeiter.</p></div>
 <div class="sys" id="kabelplan"><img loading="lazy" class="sys-kabel" src="/autohaus-dateien/kabel-plan.webp" alt="">
 <div class="sys-k k1" style="box-sizing: border-box; border-radius: 16px; padding: 22px 24px; background: #ffffff; border: 1px solid #dccdb2; box-shadow: 0 22px 40px -26px rgba(70,52,38,.45)"><h3>Die Telefonanlage</h3><p>Sie bleibt, wie sie ist. Nehmen Sie einen Anruf an:</p><div class="anrufe"><button type="button" data-anruf="0" aria-pressed="true">Termin zur Inspektion</button><button type="button" data-anruf="1" aria-pressed="false">Anfrage zur Probefahrt</button><button type="button" data-anruf="2" aria-pressed="false">Frage zum Garantiefall</button></div></div><div class="sys-l" aria-hidden="true"></div>
