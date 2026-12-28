@@ -155,4 +155,25 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://vetes-ai.de/ratgeber/verpasste-anrufe-autohaus</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://vetes-ai.de/ratgeber/reifenwechsel-saison-autohaus</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://vetes-ai.de/ratgeber/kundenbindung-autohaus</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
 </urlset>
