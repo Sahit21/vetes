@@ -92,3 +92,11 @@
 .rg .news{padding:0 24px 88px}.rg .news-kachel{background:#fff;border:1px solid #e3ddd4;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.rg .news-felder{grid-template-columns:minmax(0,5fr) minmax(0,7fr) auto}.rg .news .news-hinweis a{color:inherit}
 @media (max-width:1000px){.rg .news-kachel{grid-template-columns:minmax(0,1fr);padding:36px}}
 @media (max-width:600px){.rg .news{padding:0 12px 56px}.rg .news-kachel{padding:32px 22px;border-radius:24px}.rg .news h2{font-size:30px;line-height:35px}.rg .news-felder{grid-template-columns:minmax(0,1fr);gap:16px}}
+/* Beispielanruf */
+.rg-text .rg-anruf{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:18px;line-height:27px}
+.rg-text .rg-anruf li{margin:0;padding:14px 20px 16px;max-width:80%;box-sizing:border-box;border-radius:20px}
+.rg-anruf span{display:block;font-size:14px;line-height:20px;margin-bottom:3px}
+.rg-anruf .v{align-self:flex-start;background:var(--braun);color:#fcf9f2;border-bottom-left-radius:6px}.rg-anruf .v span{color:#f2c56d}
+.rg-anruf .a{align-self:flex-end;border:1px solid #d9d1c6;border-bottom-right-radius:6px}.rg-anruf .a span{color:#6a6259}
+.rg-text .rg-anruf .t{align-self:center;max-width:88%;padding:4px 12px;text-align:center;font-size:16px;line-height:24px;color:#6a6259}
+@media (max-width:760px){.rg-text .rg-anruf{font-size:17px;line-height:25px}.rg-text .rg-anruf li{max-width:90%}}
