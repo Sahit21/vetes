@@ -5,6 +5,46 @@
       "source": "/",
       "destination": "/autohaus",
       "permanent": false
+    },
+    {
+      "source": "/leistungen/voice-ai",
+      "destination": "/autohaus",
+      "permanent": true
+    },
+    {
+      "source": "/leistungen/voice-ai.html",
+      "destination": "/autohaus",
+      "permanent": true
+    },
+    {
+      "source": "/leistungen/ai-agents",
+      "destination": "/autohaus",
+      "permanent": true
+    },
+    {
+      "source": "/leistungen/ai-agents.html",
+      "destination": "/autohaus",
+      "permanent": true
+    },
+    {
+      "source": "/leistungen/automatisierung",
+      "destination": "/autohaus",
+      "permanent": true
+    },
+    {
+      "source": "/leistungen/automatisierung.html",
+      "destination": "/autohaus",
+      "permanent": true
+    },
+    {
+      "source": "/ueber-uns",
+      "destination": "/autohaus",
+      "permanent": true
+    },
+    {
+      "source": "/ueber-uns.html",
+      "destination": "/autohaus",
+      "permanent": true
     }
   ],
   "headers": [
